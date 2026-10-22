@@ -1,0 +1,71 @@
+import { StudentPersona } from '../types';
+
+export const DEMO_PERSONAS: StudentPersona[] = [
+  {
+    id: 'persona-dhani',
+    name: 'Dhani Varshney',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=80',
+    collegeName: 'Raj Kumar Goel Institute of Technology (RKGIT)',
+    collegeShort: 'RKGIT Ghaziabad',
+    branchYear: '2nd Year B.Tech (AIML)',
+    city: 'Ghaziabad',
+    homeLatitude: 28.718,
+    homeLongitude: 77.4475,
+    homeLocationName: 'RKGIT Campus, Delhi-Meerut Road, Ghaziabad',
+    interests: ['Artificial Intelligence', 'Machine Learning (AIML)', 'Hackathons', 'Deep Learning', 'Computer Vision'],
+    skills: ['Python', 'Machine Learning', 'AI/ML', 'PyTorch', 'Next.js', 'FastAPI'],
+    preferredCategories: ['Hackathon', 'Coding Competition', 'Technical Workshop'],
+    preferredModes: ['offline', 'hybrid'],
+    maxTravelDurationMinutes: 90,
+    maxDistanceKm: 50,
+    budgetPreference: 'all',
+    defaultSavedEventIds: [],
+    rollNo: '2500331530113',
+    email: 'dhani.varshney@rkgit.edu.in',
+    nearestMetroStation: 'Shaheed Sthal (New Bus Adda) - Red Line',
+    githubUrl: 'https://github.com/dhanivarshney',
+    leetcodeHandle: 'dhani_aiml'
+  },
+  {
+    id: 'persona-priya',
+    name: 'Priya Sharma',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=80',
+    collegeName: 'Indian Institute of Technology Delhi (IIT Delhi)',
+    collegeShort: 'IIT Delhi',
+    branchYear: '2nd Year B.Tech EE & Robotics',
+    city: 'Delhi',
+    homeLatitude: 28.545,
+    homeLongitude: 77.1926,
+    homeLocationName: 'IIT Delhi Campus, Hauz Khas',
+    interests: ['Robotics', 'Computer Vision', 'Autonomous Systems', 'Hardware Sprints'],
+    skills: ['ROS', 'Arduino', 'C/C++', 'Robotics', 'Computer Vision', 'PyTorch'],
+    preferredCategories: ['Robotics', 'Technical Workshop', 'Design Competition'],
+    preferredModes: ['offline'],
+    maxTravelDurationMinutes: 75,
+    maxDistanceKm: 35,
+    budgetPreference: 'paid_ok',
+    defaultSavedEventIds: ['ev-03', 'ev-05', 'ev-14']
+  },
+  {
+    id: 'persona-rohan',
+    name: 'Rohan Mehta',
+    avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&h=200&q=80',
+    collegeName: 'Delhi Technological University (DTU)',
+    collegeShort: 'DTU Delhi',
+    branchYear: 'Final Year B.Tech IT (CyberSec & Algo)',
+    city: 'Delhi',
+    homeLatitude: 28.7501,
+    homeLongitude: 77.1177,
+    homeLocationName: 'DTU Campus, Shahbad Daulatpur',
+    interests: ['Cybersecurity', 'Capture the Flag (CTF)', 'Competitive Programming', 'DevOps'],
+    skills: ['Linux', 'Reverse Engineering', 'Cryptography', 'C++', 'Java', 'Docker'],
+    preferredCategories: ['Coding Competition', 'Hackathon', 'Conference'],
+    preferredModes: ['offline', 'hybrid', 'online'],
+    maxTravelDurationMinutes: 60,
+    maxDistanceKm: 30,
+    budgetPreference: 'free_only',
+    defaultSavedEventIds: ['ev-04', 'ev-02', 'ev-15']
+  }
+];
+
+export const ACTIVE_PERSONA_STORAGE_KEY = 'eventroute_active_persona';
