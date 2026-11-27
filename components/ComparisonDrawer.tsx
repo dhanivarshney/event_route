@@ -4,15 +4,19 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Layers, X, ArrowRight, Trash2 } from 'lucide-react';
 import { storageAdapter } from '@/lib/storage';
-import { SEED_EVENTS } from '@/data/seedEvents';
 import { EventRecord } from '@/types';
+import { getCachedActiveLiveEvents } from '@/lib/liveEventsClient';
+import { filterActiveEvents } from '@/lib/dateUtils';
 
 export default function ComparisonDrawer() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [activeEvents, setActiveEvents] = useState<EventRecord[]>([]);
 
   useEffect(() => {
+    setActiveEvents(filterActiveEvents(getCachedActiveLiveEvents(), Date.now()));
     const update = () => {
+      setActiveEvents(filterActiveEvents(getCachedActiveLiveEvents(), Date.now()));
       const ids = storageAdapter.getCompareIds();
       setCompareIds(ids);
       if (ids.length > 0) {
@@ -28,7 +32,7 @@ export default function ComparisonDrawer() {
   if (compareIds.length === 0 || !isOpen) return null;
 
   const compareEvents: EventRecord[] = compareIds
-    .map((id) => SEED_EVENTS.find((e) => e.id === id))
+    .map((id) => activeEvents.find((e) => e.id === id))
     .filter((e): e is EventRecord => e !== undefined);
 
   return (

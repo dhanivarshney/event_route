@@ -20,14 +20,18 @@ import { storageAdapter } from '@/lib/storage';
 import { SEED_EVENTS } from '@/data/seedEvents';
 import { EventRecord, SavedEventItem, SavedEventStatus } from '@/types';
 import { detectScheduleClashes } from '@/lib/clashDetector';
-import { formatDateTime, formatDateOnly, generateICalendarEvent } from '@/lib/dateUtils';
+import { formatDateTime, formatDateOnly, generateICalendarEvent, filterActiveEvents } from '@/lib/dateUtils';
 import VerificationBadge from '@/components/VerificationBadge';
+import { useLiveEvents } from '@/lib/liveEventsClient';
 
 export default function MyJourneyDashboard() {
   const [savedItems, setSavedItems] = useState<SavedEventItem[]>([]);
   const [userSquadNotes, setUserSquadNotes] = useState<{ [id: string]: string }>({});
+  const { events: liveEvents } = useLiveEvents(undefined, 'all');
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
+    setNowMs(Date.now());
     const update = () => {
       setSavedItems(storageAdapter.getSavedEvents());
     };
@@ -36,15 +40,18 @@ export default function MyJourneyDashboard() {
     return () => window.removeEventListener('eventroute_saved_events_updated', update);
   }, []);
 
+  const pool = liveEvents.length > 0 ? liveEvents : SEED_EVENTS;
+  const activePool = nowMs !== null ? filterActiveEvents(pool, nowMs) : pool;
+
   const savedEvents: { item: SavedEventItem; event: EventRecord }[] = savedItems
     .map((item) => {
-      const found = SEED_EVENTS.find((e) => e.id === item.eventId);
+      const found = activePool.find((e) => e.id === item.eventId);
       return found ? { item, event: found } : null;
     })
     .filter((entry): entry is { item: SavedEventItem; event: EventRecord } => entry !== null);
 
   const rawEventsList = savedEvents.map((se) => se.event);
-  const clashes = detectScheduleClashes(rawEventsList);
+  const clashes = nowMs !== null ? detectScheduleClashes(rawEventsList, nowMs) : [];
 
   const handleUpdateStatus = (eventId: string, newStatus: SavedEventStatus) => {
     storageAdapter.saveEvent(eventId, newStatus);

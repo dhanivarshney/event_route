@@ -20,7 +20,6 @@ import {
   Compass,
   Check
 } from 'lucide-react';
-import { SEED_EVENTS } from '@/data/seedEvents';
 import VerificationBadge from '@/components/VerificationBadge';
 import MatchScoreBadge from '@/components/MatchScoreBadge';
 import FeasibilityWidget from '@/components/FeasibilityWidget';
@@ -30,8 +29,9 @@ import { getMetroEstimate } from '@/data/metroTransitData';
 import { storageAdapter } from '@/lib/storage';
 import { calculateMatchScore } from '@/lib/recommendationEngine';
 import { calculateHaversineDistanceKm, getRouteEstimate } from '@/lib/routeService';
-import { formatDateTime, formatDateOnly, getRelativeCountdown } from '@/lib/dateUtils';
+import { formatDateTime, formatDateOnly, getRelativeCountdown, filterActiveEvents } from '@/lib/dateUtils';
 import { EventRecord, RouteEstimate } from '@/types';
+import { getCachedActiveLiveEvents } from '@/lib/liveEventsClient';
 
 interface EventDetailsClientProps {
   event: EventRecord;
@@ -113,13 +113,17 @@ export default function EventDetailsClient({ event }: EventDetailsClientProps) {
     label: 'Upcoming',
     isPast: false
   });
+  const [similarEvents, setSimilarEvents] = useState<EventRecord[]>([]);
 
   useEffect(() => {
     setCountdown(getRelativeCountdown(event.startAt));
-  }, [event.startAt]);
-  const similarEvents = SEED_EVENTS.filter(
-    (e) => e.id !== event.id && (e.category === event.category || e.city === event.city)
-  ).slice(0, 3);
+    const activePool = filterActiveEvents(getCachedActiveLiveEvents(), Date.now());
+    setSimilarEvents(
+      activePool
+        .filter((e) => e.id !== event.id && (e.category === event.category || e.city === event.city))
+        .slice(0, 3)
+    );
+  }, [event]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 anim-fade-in">
@@ -242,7 +246,15 @@ export default function EventDetailsClient({ event }: EventDetailsClientProps) {
               <span className="text-sm font-black text-emerald-600 block mt-1">
                 {event.fee === 0 || event.fee === null ? 'FREE ENTRY' : `₹${event.fee}`}
               </span>
-              <span className="text-xs text-slate-500">{event.teamSize || 'Individual / Team'}</span>
+              <span className="text-xs text-slate-500">
+                {event.participationType === 'individual'
+                  ? 'Individual (Solo)'
+                  : event.participationType === 'team'
+                  ? `Team (${event.minTeamSize ?? 2}–${event.maxTeamSize ?? 4} members)`
+                  : event.participationType === 'both'
+                  ? `Solo or Team (${event.minTeamSize ?? 1}–${event.maxTeamSize ?? 4} members)`
+                  : event.teamSize || 'Individual / Team'}
+              </span>
             </div>
 
             <div>

@@ -15,15 +15,28 @@ import {
   Car
 } from 'lucide-react';
 import { calculateFeasibility } from '@/lib/feasibilityEngine';
-import { formatTimeOnly, formatDateTime, formatDurationMinutes } from '@/lib/dateUtils';
+import { formatTimeOnly, formatDateTime, formatDurationMinutes, filterActiveEvents } from '@/lib/dateUtils';
 import { SEED_EVENTS } from '@/data/seedEvents';
 import { storageAdapter } from '@/lib/storage';
 import { calculateHaversineDistanceKm, getRouteEstimate } from '@/lib/routeService';
 import { RouteEstimate } from '@/types';
+import { useLiveEvents } from '@/lib/liveEventsClient';
 
 export default function FeasibilityPage() {
-  const [selectedEventId, setSelectedEventId] = useState<string>(SEED_EVENTS[0].id);
-  const [customStartTime, setCustomStartTime] = useState<string>('2026-10-24T10:00');
+  const { events: liveEvents } = useLiveEvents(undefined, 'all');
+  const [nowMs, setNowMs] = useState<number | null>(null);
+  React.useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
+  const activeEvents = React.useMemo(() => {
+    const filtered = nowMs !== null ? filterActiveEvents(liveEvents, nowMs) : liveEvents;
+    return filtered.length > 0 ? filtered : SEED_EVENTS;
+  }, [liveEvents, nowMs]);
+
+  const [selectedEventId, setSelectedEventId] = useState<string>(
+    activeEvents[0]?.id || SEED_EVENTS[0]?.id || ''
+  );
+  const [customStartTime, setCustomStartTime] = useState<string>('2027-01-15T10:00');
   const [useCustomTime, setUseCustomTime] = useState<boolean>(false);
   const [travelDuration, setTravelDuration] = useState<number>(65);
   const [safetyBuffer, setSafetyBuffer] = useState<number>(30);
@@ -33,7 +46,7 @@ export default function FeasibilityPage() {
   const [originName, setOriginName] = useState<string>('Your Campus');
 
   const selectedEvent =
-    SEED_EVENTS.find((e) => e.id === selectedEventId) || SEED_EVENTS[0];
+    activeEvents.find((e) => e.id === selectedEventId) || activeEvents[0] || SEED_EVENTS[0];
 
   React.useEffect(() => {
     const prefs = storageAdapter.getPreferences();
@@ -78,12 +91,15 @@ export default function FeasibilityPage() {
     ? new Date(customStartTime).toISOString()
     : selectedEvent.startAt;
 
-  const result = calculateFeasibility({
-    eventStartTime: effectiveStartTime,
-    estimatedTravelDurationMinutes: travelDuration,
-    safetyBufferMinutes: safetyBuffer,
-    plannedDepartureTime: plannedDepartureTime || undefined
-  });
+  const result = calculateFeasibility(
+    {
+      eventStartTime: effectiveStartTime,
+      estimatedTravelDurationMinutes: travelDuration,
+      safetyBufferMinutes: safetyBuffer,
+      plannedDepartureTime: plannedDepartureTime || undefined
+    },
+    nowMs !== null ? new Date(nowMs) : new Date(0)
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
@@ -138,7 +154,7 @@ export default function FeasibilityPage() {
                 onChange={(e) => setSelectedEventId(e.target.value)}
                 className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-800 focus:ring-2 focus:ring-blue-600"
               >
-                {SEED_EVENTS.map((ev) => (
+                {activeEvents.map((ev) => (
                   <option key={ev.id} value={ev.id}>
                     {ev.title} — {formatDateTime(ev.startAt)}
                   </option>

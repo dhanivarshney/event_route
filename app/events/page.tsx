@@ -37,9 +37,10 @@ import VerificationBadge from '@/components/VerificationBadge';
 import { storageAdapter } from '@/lib/storage';
 import { calculateMatchScore } from '@/lib/recommendationEngine';
 import { calculateHaversineDistanceKm } from '@/lib/routeService';
-import { formatDateTime, getRelativeCountdown } from '@/lib/dateUtils';
+import { formatDateTime, getRelativeCountdown, filterActiveEvents } from '@/lib/dateUtils';
 import { StudentPersona, EventRecord } from '@/types';
 import { triggerWinnerConfetti } from '@/lib/confetti';
+import { getCachedActiveLiveEvents } from '@/lib/liveEventsClient';
 
 export default function EventsDiscoveryPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -63,6 +64,7 @@ export default function EventsDiscoveryPage() {
   }, []);
 
   const [liveEventsList, setLiveEventsList] = useState<EventRecord[]>(SEED_EVENTS);
+  const [nowMs, setNowMs] = useState<number | null>(null);
   const [isLoadingCityEvents, setIsLoadingCityEvents] = useState(false);
 
   // Track last fetched city to avoid redundant API calls on persona updates
@@ -86,10 +88,13 @@ export default function EventsDiscoveryPage() {
         .then((r) => r.json())
         .then((data) => {
           if (data.events && data.events.length > 0) {
-            setLiveEventsList(data.events);
-            try {
-              localStorage.setItem('eventroute_cached_live_events', JSON.stringify(data.events));
-            } catch {}
+            const active = filterActiveEvents(data.events as EventRecord[], Date.now());
+            if (active.length > 0) {
+              setLiveEventsList(active);
+              try {
+                localStorage.setItem('eventroute_cached_live_events', JSON.stringify(active));
+              } catch {}
+            }
           }
         })
         .catch((err) => console.warn('City events fetch failed:', err))
@@ -97,6 +102,9 @@ export default function EventsDiscoveryPage() {
     };
 
     // On mount: full sync + fetch
+    setNowMs(Date.now());
+    const cached = getCachedActiveLiveEvents();
+    if (cached.length > 0) setLiveEventsList(cached);
     const p = storageAdapter.getActivePersona();
     setActivePersona(p);
     setSavedCount(storageAdapter.getSavedEvents().length);
@@ -128,8 +136,10 @@ export default function EventsDiscoveryPage() {
   // Filter and sort events
   const filteredEvents = useMemo(() => {
     const prefs = storageAdapter.getPreferences();
+    // Apply active-event guard first — no past events ever shown
+    const activeEvents = nowMs !== null ? filterActiveEvents(liveEventsList, nowMs) : liveEventsList;
 
-    return liveEventsList.filter((ev) => {
+    return activeEvents.filter((ev) => {
       // 1. Search filter
       if (searchQuery.trim() !== '') {
         const query = searchQuery.toLowerCase();
@@ -194,18 +204,20 @@ export default function EventsDiscoveryPage() {
 
       return 0;
     });
-  }, [searchQuery, selectedCategory, selectedMode, freeOnly, sortBy]);
+  }, [liveEventsList, nowMs, searchQuery, selectedCategory, selectedMode, freeOnly, sortBy]);
 
   // Find the top spotlight event (highest match score)
   const spotlightEvent = useMemo(() => {
     const prefs = storageAdapter.getPreferences();
-    const sortedByMatch = [...SEED_EVENTS].sort((a, b) => {
+    const activeEvents = nowMs !== null ? filterActiveEvents(liveEventsList, nowMs) : liveEventsList;
+    const pool = activeEvents.length > 0 ? activeEvents : SEED_EVENTS;
+    const sortedByMatch = [...pool].sort((a, b) => {
       const scoreA = calculateMatchScore(a, prefs).score;
       const scoreB = calculateMatchScore(b, prefs).score;
       return scoreB - scoreA;
     });
-    return sortedByMatch[0] || SEED_EVENTS[0];
-  }, [activePersona]);
+    return sortedByMatch[0] || pool[0] || null;
+  }, [liveEventsList, nowMs, activePersona]);
 
   // Check profile completeness for notification
   const isProfileIncomplete = useMemo(() => {

@@ -21,13 +21,17 @@ import VerificationBadge from '@/components/VerificationBadge';
 import MatchScoreBadge from '@/components/MatchScoreBadge';
 import { calculateMatchScore } from '@/lib/recommendationEngine';
 import { calculateHaversineDistanceKm } from '@/lib/routeService';
-import { formatDateOnly, formatDateTime, formatTimeOnly } from '@/lib/dateUtils';
+import { formatDateOnly, formatDateTime, formatTimeOnly, filterActiveEvents } from '@/lib/dateUtils';
+import { useLiveEvents } from '@/lib/liveEventsClient';
 
 export default function ComparePage() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [preferences, setPreferences] = useState(storageAdapter.getPreferences());
+  const { events: liveEvents } = useLiveEvents(undefined, 'all');
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
+    setNowMs(Date.now());
     const update = () => {
       setCompareIds(storageAdapter.getCompareIds());
       setPreferences(storageAdapter.getPreferences());
@@ -37,8 +41,11 @@ export default function ComparePage() {
     return () => window.removeEventListener('eventroute_compare_updated', update);
   }, []);
 
+  const pool = liveEvents.length > 0 ? liveEvents : SEED_EVENTS;
+  const activePool = nowMs !== null ? filterActiveEvents(pool, nowMs) : pool;
+
   const selectedEvents: EventRecord[] = compareIds
-    .map((id) => SEED_EVENTS.find((e) => e.id === id))
+    .map((id) => activePool.find((e) => e.id === id))
     .filter((e): e is EventRecord => e !== undefined);
 
   const handleRemove = (id: string) => {

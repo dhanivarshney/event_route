@@ -13,7 +13,7 @@ export function detectScheduleClashes(events: EventRecord[], referenceNowMs?: nu
   const results: ClashResult[] = [];
   if (events.length === 0) return results;
 
-  const now = referenceNowMs ?? new Date('2026-10-10T21:00:00+05:30').getTime();
+  const now = referenceNowMs ?? Date.now();
 
   // 1. Check registration deadlines
   events.forEach((ev) => {

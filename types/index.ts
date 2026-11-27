@@ -46,6 +46,9 @@ export interface EventRecord {
   imageUrl: string;
   isDemo: boolean;
   teamSize?: string;
+  minTeamSize?: number;
+  maxTeamSize?: number;
+  participationType?: 'individual' | 'team' | 'both';
   featured?: boolean;
 }
 

@@ -1,7 +1,38 @@
 /**
  * Date and Time utilities for EventRoute
- * Handles timezone formatting, relative countdowns, and RFC 5545 .ics generation
+ * Handles timezone formatting, relative countdowns, active-event checks, and RFC 5545 .ics generation
  */
+
+export function isEventActive(
+  event: {
+    endAt?: string;
+    registrationDeadline?: string;
+    verificationStatus?: string;
+  },
+  referenceNowMs: number = Date.now()
+): boolean {
+  if (!event) return false;
+  if (event.verificationStatus === 'past') return false;
+
+  const endMs = event.endAt ? new Date(event.endAt).getTime() : NaN;
+  const regMs = event.registrationDeadline ? new Date(event.registrationDeadline).getTime() : NaN;
+
+  if (isNaN(endMs) && isNaN(regMs)) return false;
+  if (!isNaN(endMs) && endMs <= referenceNowMs) return false;
+  if (!isNaN(regMs) && regMs <= referenceNowMs) return false;
+
+  return true;
+}
+
+export function filterActiveEvents<
+  T extends {
+    endAt?: string;
+    registrationDeadline?: string;
+    verificationStatus?: string;
+  }
+>(events: T[], referenceNowMs: number = Date.now()): T[] {
+  return events.filter((ev) => isEventActive(ev, referenceNowMs));
+}
 
 export function formatDateTime(isoString: string): string {
   try {
@@ -56,7 +87,7 @@ export function getRelativeCountdown(targetIso: string, referenceNowMs?: number)
   hoursRemaining: number;
 } {
   const target = new Date(targetIso).getTime();
-  const now = referenceNowMs ?? new Date('2026-10-10T21:00:00+05:30').getTime();
+  const now = referenceNowMs ?? Date.now();
   const diff = target - now;
 
   if (isNaN(target)) {

@@ -19,8 +19,7 @@ export function calculateFeasibility(input: FeasibilityInput, referenceNow?: Dat
   } = input;
 
   const eventStartDate = new Date(eventStartTime);
-  // Deterministic baseline if referenceNow is omitted
-  const now = referenceNow || new Date('2026-10-10T21:00:00+05:30');
+  const now = referenceNow || new Date();
 
   // Guard: Invalid event date or missing travel estimate
   if (isNaN(eventStartDate.getTime()) || estimatedTravelDurationMinutes <= 0) {

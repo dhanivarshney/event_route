@@ -6,6 +6,7 @@ import { ArrowLeft, Loader2, Calendar, MapPin } from 'lucide-react';
 import { SEED_EVENTS } from '@/data/seedEvents';
 import EventDetailsClient from '@/components/EventDetailsClient';
 import { EventRecord } from '@/types';
+import { isEventActive } from '@/lib/dateUtils';
 
 interface EventPageProps {
   params: Promise<{ id: string }>;
@@ -24,23 +25,27 @@ function EventDetailsContent({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
   const id = resolvedParams.id;
 
-  const [event, setEvent] = useState<EventRecord | null>(() => {
-    // 1. Instant check in verified seed events
-    return SEED_EVENTS.find((e) => e.id === id) || null;
-  });
-  const [loading, setLoading] = useState<boolean>(!event);
+  const [event, setEvent] = useState<EventRecord | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
   const [notFoundState, setNotFoundState] = useState<boolean>(false);
 
   useEffect(() => {
-    if (event) return;
+    const nowMs = Date.now();
+    // 1. Check verified active seed events
+    const seedMatch = SEED_EVENTS.find((e) => e.id === id);
+    if (seedMatch && isEventActive(seedMatch, nowMs)) {
+      setEvent(seedMatch);
+      setLoading(false);
+      return;
+    }
 
-    // 2. Check localStorage for live-discovered events
+    // 2. Check localStorage for live-discovered active events
     try {
       const stored = localStorage.getItem('eventroute_cached_live_events');
       if (stored) {
         const list: EventRecord[] = JSON.parse(stored);
         const match = list.find((e) => e.id === id);
-        if (match) {
+        if (match && isEventActive(match, nowMs)) {
           setEvent(match);
           setLoading(false);
           return;
@@ -51,15 +56,14 @@ function EventDetailsContent({ params }: { params: Promise<{ id: string }> }) {
     }
 
     // 3. Fallback: Query live-events API
-    setLoading(true);
     fetch(`/api/live-events?id=${encodeURIComponent(id)}`)
       .then((res) => res.json())
       .then((data) => {
-        if (data.event) {
+        if (data.event && isEventActive(data.event, Date.now())) {
           setEvent(data.event);
         } else if (data.events && Array.isArray(data.events)) {
           const match = data.events.find((e: EventRecord) => e.id === id);
-          if (match) {
+          if (match && isEventActive(match, Date.now())) {
             setEvent(match);
           } else {
             setNotFoundState(true);

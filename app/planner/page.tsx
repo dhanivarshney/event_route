@@ -20,17 +20,29 @@ import { DEMO_LOCATIONS, DEFAULT_USER_LOCATION } from '@/data/demoLocations';
 import MapWrapper from '@/components/Map/MapWrapper';
 import FeasibilityWidget from '@/components/FeasibilityWidget';
 import { getRouteEstimate, getGoogleMapsNavigationUrl } from '@/lib/routeService';
-import { formatTimeOnly, formatDateTime, formatDurationMinutes } from '@/lib/dateUtils';
+import { formatTimeOnly, formatDateTime, formatDurationMinutes, filterActiveEvents } from '@/lib/dateUtils';
 import { EventRecord, RouteEstimate } from '@/types';
 import MetroTransitCard from '@/components/MetroTransitCard';
 import { getMetroEstimate } from '@/data/metroTransitData';
+import { useLiveEvents } from '@/lib/liveEventsClient';
 
 function PlannerContent() {
   const searchParams = useSearchParams();
   const eventIdParam = searchParams.get('eventId');
 
+  // Fetch live events (falling back to cached or active SEED_EVENTS)
+  const { events: liveEvents } = useLiveEvents(undefined, 'all');
+  const [nowMs, setNowMs] = useState<number | null>(null);
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
+  const plannerEvents = React.useMemo(() => {
+    const active = nowMs !== null ? filterActiveEvents(liveEvents, nowMs) : liveEvents;
+    return active.length > 0 ? active : SEED_EVENTS;
+  }, [liveEvents, nowMs]);
+
   const [selectedEventId, setSelectedEventId] = useState<string>(
-    eventIdParam || SEED_EVENTS[0].id
+    eventIdParam || plannerEvents[0]?.id || SEED_EVENTS[0].id
   );
   const [selectedOriginId, setSelectedOriginId] = useState<string>(
     DEFAULT_USER_LOCATION.id
@@ -40,7 +52,9 @@ function PlannerContent() {
   const [routeError, setRouteError] = useState<string | null>(null);
 
   const selectedEvent =
-    SEED_EVENTS.find((e) => e.id === selectedEventId) || SEED_EVENTS[0];
+    plannerEvents.find((e) => e.id === selectedEventId) ||
+    plannerEvents[0] ||
+    SEED_EVENTS[0];
   const selectedOrigin =
     DEMO_LOCATIONS.find((l) => l.id === selectedOriginId) || DEFAULT_USER_LOCATION;
 
@@ -135,7 +149,7 @@ function PlannerContent() {
             onChange={(e) => setSelectedEventId(e.target.value)}
             className="w-full text-sm font-semibold bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
           >
-            {SEED_EVENTS.map((ev) => (
+            {plannerEvents.map((ev) => (
               <option key={ev.id} value={ev.id}>
                 {ev.title} ({ev.collegeName})
               </option>

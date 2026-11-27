@@ -33,11 +33,12 @@ import {
   Check
 } from 'lucide-react';
 import { storageAdapter } from '@/lib/storage';
-import { SEED_EVENTS } from '@/data/seedEvents';
 import { calculateMatchScore } from '@/lib/recommendationEngine';
 import { calculateHaversineDistanceKm } from '@/lib/routeService';
 import { StudentPersona, EventCategory, EventMode } from '@/types';
 import { triggerWinnerConfetti } from '@/lib/confetti';
+import { getCachedActiveLiveEvents } from '@/lib/liveEventsClient';
+import { filterActiveEvents } from '@/lib/dateUtils';
 
 // Pre-curated NCR skill catalog
 const POPULAR_SKILLS = [
@@ -363,11 +364,17 @@ export default function StudentProfilePage() {
   };
 
   // Real-Time AI Analysis Calculation based on chosen skills
+  const [livePool, setLivePool] = useState<import('@/types').EventRecord[]>([]);
+  useEffect(() => {
+    setLivePool(filterActiveEvents(getCachedActiveLiveEvents(), Date.now()));
+  }, []);
+
   const aiAnalysis = useMemo(() => {
     const skillCounts: Record<string, number> = {};
     const missingHighDemandSkills: Record<string, number> = {};
+    const activePool = livePool;
 
-    SEED_EVENTS.forEach((ev) => {
+    activePool.forEach((ev) => {
       ev.skills.forEach((sk) => {
         const skLower = sk.toLowerCase();
         const hasSkill = skills.some(
@@ -405,7 +412,7 @@ export default function StudentProfilePage() {
       homeLongitude: currentLon
     };
 
-    const scoredEvents = SEED_EVENTS.map((ev) => {
+    const scoredEvents = activePool.map((ev) => {
       const dist = calculateHaversineDistanceKm(currentLat, currentLon, ev.latitude, ev.longitude);
       const match = calculateMatchScore(ev, mockPrefs, dist);
       return { event: ev, score: match.score, reasons: match.reasons, distance: Math.round(dist) };
@@ -422,7 +429,7 @@ export default function StudentProfilePage() {
       matchedSkillsCount: Object.keys(skillCounts).length,
       sortedMissing
     };
-  }, [skills, preferredCategories, preferredModes, maxTravelMins, budgetPref, collegeName, collegeShort]);
+  }, [livePool, skills, preferredCategories, preferredModes, maxTravelMins, budgetPref, collegeName, collegeShort]);
 
   // Save changes
   const handleSaveProfile = () => {

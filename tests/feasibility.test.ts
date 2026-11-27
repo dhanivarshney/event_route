@@ -12,16 +12,21 @@ function assert(condition: boolean, message: string) {
 
 console.log('Running EventRoute Business Logic & Feasibility Test Suite...\n');
 
+const DETERMINISTIC_TEST_NOW = new Date('2026-10-10T21:00:00+05:30');
+
 // Test 1: Standard Feasibility Calculation
 {
   const eventStart = '2026-10-24T10:00:00+05:30';
   const travelDuration = 75; // 75 mins
   const buffer = 20; // 20 mins
-  const result = calculateFeasibility({
-    eventStartTime: eventStart,
-    estimatedTravelDurationMinutes: travelDuration,
-    safetyBufferMinutes: buffer
-  });
+  const result = calculateFeasibility(
+    {
+      eventStartTime: eventStart,
+      estimatedTravelDurationMinutes: travelDuration,
+      safetyBufferMinutes: buffer
+    },
+    DETERMINISTIC_TEST_NOW
+  );
 
   const targetArrival = new Date(result.targetArrival);
   const recDeparture = new Date(result.recommendedDeparture);
@@ -40,12 +45,15 @@ console.log('Running EventRoute Business Logic & Feasibility Test Suite...\n');
   // Student leaves at 9:30 AM (will arrive at 10:30 AM, 30 mins after start)
   const plannedDeparture = '2026-10-24T09:30:00+05:30';
 
-  const result = calculateFeasibility({
-    eventStartTime: eventStart,
-    estimatedTravelDurationMinutes: travelDuration,
-    safetyBufferMinutes: buffer,
-    plannedDepartureTime: plannedDeparture
-  });
+  const result = calculateFeasibility(
+    {
+      eventStartTime: eventStart,
+      estimatedTravelDurationMinutes: travelDuration,
+      safetyBufferMinutes: buffer,
+      plannedDepartureTime: plannedDeparture
+    },
+    DETERMINISTIC_TEST_NOW
+  );
 
   assert(result.verdict === 'too_late', 'Verdict should be too_late');
   assert(result.verdictBadgeColor === 'red', 'Badge should be red');
