@@ -110,8 +110,9 @@ export default function ExploreMapPage() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [userLocation, setUserLocation] = useState(DEFAULT_USER_LOCATION);
 
-  // Individual vs Team section state
+  // Individual vs Team section state (defaults to 90% nearby + 10% top in India)
   const [allLiveEvents, setAllLiveEvents] = useState<EventRecord[]>(SEED_EVENTS);
+  const [participationScope, setParticipationScope] = useState<'regional' | 'all'>('regional');
   const [participationFilter, setParticipationFilter] = useState<ParticipationFilter>('all');
   const [isLoadingAllLive, setIsLoadingAllLive] = useState(false);
 
@@ -153,21 +154,12 @@ export default function ExploreMapPage() {
       if (matchedLoc) setUserLocation(matchedLoc);
     }
 
-    fetchLiveEventsForCity(city);
-
-    // Also fetch all-India for the participation section
-    setIsLoadingAllLive(true);
-    fetchAndCacheLiveEvents(undefined, 'all')
-      .then((all) => {
-        const active = filterActiveEvents(all, Date.now());
-        if (active.length > 0) setAllLiveEvents(active);
-      })
-      .finally(() => setIsLoadingAllLive(false));
+    fetchLiveEventsForCity(city, false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 2. Fetch Live Events from API for current city / map area
-  const fetchLiveEventsForCity = async (city: string) => {
+  // 2. Fetch Live Events from API for current city / map area (90% nearby + 10% top in India)
+  const fetchLiveEventsForCity = async (city: string, preserveView: boolean = false) => {
     setIsLoadingLiveEvents(true);
     setLastSearchedCity(city);
     try {
@@ -175,9 +167,11 @@ export default function ExploreMapPage() {
       const active = filterActiveEvents(events, Date.now());
       if (active.length > 0) {
         setEventsList(active);
-        const localEvent =
-          active.find((e) => e.city.toLowerCase() === city.toLowerCase()) || active[0];
-        setSelectedEvent(localEvent);
+        if (!preserveView) {
+          const localEvent =
+            active.find((e) => e.city.toLowerCase() === city.toLowerCase()) || active[0];
+          setSelectedEvent(localEvent);
+        }
       }
     } catch (err) {
       console.warn('Failed to fetch live events for city:', err);
@@ -185,6 +179,18 @@ export default function ExploreMapPage() {
       setIsLoadingLiveEvents(false);
     }
   };
+
+  // Fetch All India pool only when user switches participationScope to 'all'
+  useEffect(() => {
+    if (participationScope !== 'all') return;
+    setIsLoadingAllLive(true);
+    fetchAndCacheLiveEvents(undefined, 'all')
+      .then((all) => {
+        const active = filterActiveEvents(all, Date.now());
+        if (active.length > 0) setAllLiveEvents(active);
+      })
+      .finally(() => setIsLoadingAllLive(false));
+  }, [participationScope]);
 
   // 3. Dynamic Map Drag Handler
   const handleMapMoveEnd = useCallback((center: { lat: number; lng: number }) => {
@@ -197,7 +203,7 @@ export default function ExploreMapPage() {
     }
 
     debounceTimerRef.current = setTimeout(() => {
-      fetchLiveEventsForCity(newCity);
+      fetchLiveEventsForCity(newCity, true);
     }, 400);
   }, []);
 
@@ -221,8 +227,9 @@ export default function ExploreMapPage() {
     return true;
   });
 
-  // Individual vs Team section: filtered by participationType
-  const activeAllPool = nowMs !== null ? filterActiveEvents(allLiveEvents, nowMs) : allLiveEvents;
+  // Individual vs Team section: 90% nearby + 10% top in India by default, or All India when toggled
+  const participationSourcePool = participationScope === 'regional' ? eventsList : allLiveEvents;
+  const activeAllPool = nowMs !== null ? filterActiveEvents(participationSourcePool, nowMs) : participationSourcePool;
   const participationFilteredEvents = activeAllPool.filter((ev) => {
     if (participationFilter === 'all') return true;
     return ev.participationType === participationFilter;
@@ -293,7 +300,7 @@ export default function ExploreMapPage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
               </span>
-              LIVE • All India
+              LIVE • {participationScope === 'regional' ? `90% Near ${lastSearchedCity} + 10% Top India` : 'All India'}
             </div>
             <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
               <Users className="w-4 h-4 text-blue-600" />
@@ -303,7 +310,31 @@ export default function ExploreMapPage() {
               Filter live hackathons by whether they are solo, team-only, or open to both.
             </p>
           </div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
+            <div className="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setParticipationScope('regional')}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                  participationScope === 'regional'
+                    ? 'bg-white text-blue-700 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Near {lastSearchedCity} (90/10)
+              </button>
+              <button
+                type="button"
+                onClick={() => setParticipationScope('all')}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                  participationScope === 'all'
+                    ? 'bg-white text-blue-700 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                All India
+              </button>
+            </div>
             {isLoadingAllLive ? (
               <span className="flex items-center gap-1 text-blue-600">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -499,7 +530,10 @@ export default function ExploreMapPage() {
                 return (
                   <div
                     key={ev.id}
-                    onClick={() => setSelectedEvent(ev)}
+                    onClick={() => {
+                      setUserHasPanned(false);
+                      setSelectedEvent(ev);
+                    }}
                     className={`p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer hover:scale-[1.01] active:scale-[0.99] ${
                       isSelected
                         ? 'bg-blue-50/80 border-blue-500 shadow-sm ring-2 ring-blue-500/30'

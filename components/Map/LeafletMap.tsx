@@ -64,6 +64,8 @@ export default function LeafletMap({
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const routeLayerRef = useRef<L.Polyline | null>(null);
   const prevEventsKeyRef = useRef<string>('');
+  const onMapMoveEndRef = useRef(onMapMoveEnd);
+  onMapMoveEndRef.current = onMapMoveEnd;
 
   // Initialize Map
   useEffect(() => {
@@ -73,7 +75,9 @@ export default function LeafletMap({
     const map = L.map(mapContainerRef.current, {
       center: center,
       zoom: zoom,
-      scrollWheelZoom: true
+      scrollWheelZoom: true,
+      dragging: true,
+      touchZoom: true
     });
 
     // Clean OpenStreetMap tiles
@@ -85,12 +89,12 @@ export default function LeafletMap({
     markersLayerRef.current = L.layerGroup().addTo(map);
     mapInstanceRef.current = map;
 
-    // Listen for map drag / pan / zoom events
-    map.on('moveend', () => {
-      if (onMapMoveEnd) {
+    // Only fire onMapMoveEnd on real user drag (not programmatic flyTo or scroll-wheel zoom)
+    map.on('dragend', () => {
+      if (onMapMoveEndRef.current) {
         const c = map.getCenter();
         const b = map.getBounds();
-        onMapMoveEnd(
+        onMapMoveEndRef.current(
           { lat: c.lat, lng: c.lng },
           { north: b.getNorth(), south: b.getSouth(), east: b.getEast(), west: b.getWest() }
         );
@@ -101,19 +105,22 @@ export default function LeafletMap({
       map.remove();
       mapInstanceRef.current = null;
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sync center when center prop updates
+  // Sync center only when auto-centering is enabled (i.e. user hasn't manually panned/scrolled)
+  const centerLat = center?.[0];
+  const centerLng = center?.[1];
   useEffect(() => {
     const map = mapInstanceRef.current;
-    if (!map || !center) return;
+    if (!map || centerLat === undefined || centerLng === undefined) return;
+    if (disableAutoFitBounds) return;
     const current = map.getCenter();
-    const dist = Math.hypot(current.lat - center[0], current.lng - center[1]);
-    // If significantly different (more than ~10km), smoothly fly/pan
+    const dist = Math.hypot(current.lat - centerLat, current.lng - centerLng);
     if (dist > 0.08) {
-      map.flyTo(center, zoom || 11, { duration: 0.8 });
+      map.flyTo([centerLat, centerLng], zoom || 11, { duration: 0.8 });
     }
-  }, [center, zoom]);
+  }, [centerLat, centerLng, zoom, disableAutoFitBounds]);
 
   // Update Markers when events or selectedEventId changes
   useEffect(() => {
@@ -205,13 +212,14 @@ export default function LeafletMap({
 
         if (latSpan <= 1.5 && lngSpan <= 1.5) {
           map.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
-        } else if (center) {
+        } else if (centerLat !== undefined && centerLng !== undefined) {
           // If nationwide events are present, stay focused on target city rather than zooming out to central India!
-          map.setView(center, zoom || 11);
+          map.setView([centerLat, centerLng], zoom || 11);
         }
       }
     }
-  }, [events, selectedEventId, originCoords, routePolyline, disableAutoFitBounds, center, zoom]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [events, selectedEventId, originCoords, routePolyline, disableAutoFitBounds]);
 
   return (
     <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 shadow-xs">

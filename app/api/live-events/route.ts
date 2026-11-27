@@ -623,40 +623,35 @@ export async function GET(req: NextRequest) {
     return new Date(a.registrationDeadline).getTime() - new Date(b.registrationDeadline).getTime();
   });
 
-  let finalLocalList = [...localEvents];
-  if (finalLocalList.length < 12) {
-    const needed = 18 - finalLocalList.length;
-    const fillFromNational = nationalCandidates.slice(0, needed);
-    const fillIds = new Set(fillFromNational.map((e) => e.id));
-    finalLocalList = [...finalLocalList, ...fillFromNational];
-    const remainingNat = nationalCandidates.filter((e) => !fillIds.has(e.id));
-    const orderedResult = [...finalLocalList, ...remainingNat.slice(0, 3)];
-
+  // Strict 90% Nearby / 10% Top-in-India split
+  if (localEvents.length === 0) {
+    const fallbackNational = nationalCandidates.slice(0, 10);
     return NextResponse.json({
       success: true,
       source: 'unstop_live_stream',
       city: cityQuery,
       ratio: {
-        localPercentage: Math.round((localEvents.length / Math.max(1, orderedResult.length)) * 100),
-        localCount: localEvents.length,
-        nationalCount: orderedResult.length - localEvents.length,
+        localPercentage: 0,
+        localCount: 0,
+        nationalCount: fallbackNational.length,
       },
-      total: orderedResult.length,
-      events: orderedResult,
+      total: fallbackNational.length,
+      events: fallbackNational,
     });
   }
 
-  const nationalCount = Math.max(2, Math.min(4, Math.round(finalLocalList.length * 0.15)));
+  // Exact 90/10 ratio: L / (L + N) = 0.90  =>  N = L / 9
+  const nationalCount = Math.max(1, Math.round(localEvents.length / 9));
   const chosenNational = nationalCandidates.slice(0, nationalCount);
-  const orderedResult = [...finalLocalList, ...chosenNational];
+  const orderedResult = [...localEvents, ...chosenNational];
 
   return NextResponse.json({
     success: true,
     source: 'unstop_live_stream',
     city: cityQuery,
     ratio: {
-      localPercentage: Math.round((finalLocalList.length / Math.max(1, orderedResult.length)) * 100),
-      localCount: finalLocalList.length,
+      localPercentage: Math.round((localEvents.length / Math.max(1, orderedResult.length)) * 100),
+      localCount: localEvents.length,
       nationalCount: chosenNational.length,
     },
     total: orderedResult.length,
