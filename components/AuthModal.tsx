@@ -138,7 +138,8 @@ export default function AuthModal({ isOpen, onClose, activePersona }: AuthModalP
                   </p>
 
                   <p className="text-xs text-slate-500">
-                    {currentStudent.branchYear} • Roll: 2500331530113
+                    {currentStudent.branchYear}
+                    {currentStudent.rollNo ? ` • Roll: ${currentStudent.rollNo}` : ''}
                   </p>
                 </div>
               </div>
@@ -166,14 +167,20 @@ export default function AuthModal({ isOpen, onClose, activePersona }: AuthModalP
                   Match Scoring Tech Stack
                 </h5>
                 <div className="flex flex-wrap gap-1.5">
-                  {currentStudent.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200"
-                    >
-                      {skill}
+                  {currentStudent.skills.length > 0 ? (
+                    currentStudent.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200"
+                      >
+                        {skill}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-xs text-slate-500 italic">
+                      No skills added yet — update them in your profile.
                     </span>
-                  ))}
+                  )}
                 </div>
               </div>
 

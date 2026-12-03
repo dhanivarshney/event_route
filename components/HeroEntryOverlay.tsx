@@ -297,7 +297,28 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
   };
 
   const handleGuestBypass = () => {
-    storageAdapter.setActivePersona(dhaniPersona);
+    const guestProfile: StudentPersona = {
+      id: 'guest-explorer',
+      name: 'Guest Explorer',
+      avatar:
+        'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&h=200&q=80',
+      collegeName: 'Guest Campus Session',
+      collegeShort: 'Guest',
+      branchYear: 'Guest Mode',
+      city: 'Ghaziabad',
+      homeLatitude: 28.6692,
+      homeLongitude: 77.4538,
+      homeLocationName: 'Delhi-NCR Base',
+      interests: ['Hackathons'],
+      skills: [],
+      preferredCategories: ['Hackathon', 'Coding Competition'],
+      preferredModes: ['offline', 'hybrid', 'online'],
+      maxTravelDurationMinutes: 90,
+      maxDistanceKm: 50,
+      budgetPreference: 'all',
+      defaultSavedEventIds: []
+    };
+    storageAdapter.setActivePersona(guestProfile);
     onEnter();
   };
 
