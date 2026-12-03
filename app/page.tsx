@@ -12,7 +12,7 @@ export default function RootGatewayPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-slate-50">
       <HeroEntryOverlay onEnter={handleDismissOverlay} />
     </div>
   );

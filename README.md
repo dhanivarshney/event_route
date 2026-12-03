@@ -1,145 +1,299 @@
-# EventRoute — Navigate the Opportunity
-> **AI-Powered Collegiate Hackathon Discovery, Real-Time Opportunity Radar & Intelligent Commute Planner**  
-> *"Discover authentic collegiate hackathons. Know with certainty if you can make it."*
+<div align="center">
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-black.svg?logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.3-blue.svg?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind-CSS-38bdf8.svg?logo=tailwindcss)](https://tailwindcss.com/)
-[![Leaflet](https://img.shields.io/badge/Leaflet-1.9-green.svg?logo=leaflet)](https://leafletjs.com/)
-[![Unstop](https://img.shields.io/badge/Live_Data-Unstop_API-orange.svg)](https://unstop.com/)
+# 🧭 EventRoute — Navigate the Opportunity
 
----
+### **Collegiate Hackathon Discovery, Real-Time Geospatial Radar & Deterministic Commute Planner**
 
-## 1. Product Overview
+*"Discover authentic collegiate hackathons. Know with certainty if you can make it."*
 
-College students across India frequently miss out on career-defining hackathons, robotics challenges, and coding competitions because:
-- **Scattered Information:** Opportunity announcements are fragmented across Instagram stories, WhatsApp groups, and campus noticeboards.
-- **Outdated / Fake Listings:** Aggregators often feature expired competitions, broken links, or generic homepages rather than active registration forms.
-- **Commute Bottlenecks:** Students register without calculating **whether they can physically reach the venue on time**, leading to gate disqualifications caused by metro transfers, security queues, and regional traffic chokepoints.
-- **Schedule Overlaps:** Simultaneous deadlines and clashing dates prevent students from planning a practical competition itinerary.
+[![Live App](https://img.shields.io/badge/Live_App-eventroute.webbsite.dpdns.org-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://eventroute.webbsite.dpdns.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-20232a?style=for-the-badge&logo=react&logoColor=61dafb)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-0f172a?style=for-the-badge&logo=tailwind-css&logoColor=38bdf8)](https://tailwindcss.com/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![Capacitor](https://img.shields.io/badge/Android-Capacitor_8-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
 
-**EventRoute** solves this with a cohesive 5-step journey:  
-**Discover &rarr; Match &rarr; Compare &rarr; Plan Route &rarr; Attend**
+[Overview](#-1-the-problem--our-solution) · [Architecture](#-2-system-architecture) · [Algorithms & Scoring](#-3-core-algorithms--engines) · [Features](#-4-key-features) · [Routes & APIs](#-5-routes--api-endpoints) · [Project Structure](#-6-project-structure) · [Quick Start](#-7-getting-started)
+
+</div>
 
 ---
 
-## 2. Core Features & Architectural Highlights
+## 🎯 1. The Problem & Our Solution
 
-### 🎯 1. 90% Local Collegiate + 10% National Flagship Smart Distribution
-- **Location-First Feed:** Dynamically prioritizes hackathons held within the student's local collegiate cluster (e.g., Delhi-NCR, Ghaziabad, Noida, Bengaluru, Mumbai).
-- **88–90% Local Coverage:** Connects students directly with neighborhood campus competitions (e.g., *IPEC Ghaziabad, JIIT Noida, NIET Greater Noida, DTU Delhi, Galgotias University*).
-- **10% Premier National Flagships:** Keeps students informed of top-tier nationwide innovation challenges (e.g., *Smart India Hackathon (SIH 2026), IIT Bombay Techfest, IIT Delhi Tryst*).
-- **Direct, Working Portals:** Every single opportunity is grounded in verified, active registration URLs with zero dead or placeholder links.
+College students across India miss out on career-defining hackathons, coding duels, and innovation challenges not from a lack of talent, but from **fragmented discovery** and **unplanned commute logistics**.
 
-### 🗺️ 2. Seamless Geospatial Map Radar (Auto-Appear on Drag)
-- Built with an interactive Leaflet and OpenStreetMap integration.
-- **Zero-Click Exploration:** As the student drags or pans the map to any region across India, a debounced geospatial engine (400ms) automatically resolves the nearest campus hub and streams live hackathon markers without requiring any "Search this area" button click.
-- **Smooth Viewport Preservation:** Uses `disableAutoFitBounds` during pan sessions so new venue markers seamlessly materialize right before the student's eyes without camera snapping.
+| Pain Point | Traditional Aggregators | How **EventRoute** Solves It |
+| :--- | :--- | :--- |
+| **Expired & Dead Links** | Show past events or generic landing pages | Strict real-time active filtering (`isEventActive`) over live **Unstop API** streams — zero expired listings |
+| **Irrelevant Geography** | Bury local campus events under national noise | **90% Local Collegiate + 10% National Flagship** smart distribution centered on your campus |
+| **Commute Uncertainty** | Leave students guessing arrival times | **"Can I Make It?" Feasibility Engine** calculates exact departure windows with safety buffers |
+| **Opaque Recommendations** | Black-box sorting with no reasoning | **Explainable 0–100 Match Score** synced with live **GitHub** & **LeetCode** profiles |
+| **Schedule Conflicts** | Manual tracking across tabs | Built-in **Clash Detector** + one-click **RFC 5545 `.ics`** calendar export |
 
-### 🚀 3. The Signature "Can I Make It?" Feasibility Engine
-Unlike generic listing boards, EventRoute provides a deterministic transit feasibility evaluation:
-- **Target Arrival:** `Event Start Time − Required Safety Buffer`
-- **Recommended Departure:** `Target Arrival − Estimated Road Transit Duration`
-- **Estimated Arrival:** `Planned Departure + Travel Duration`
-- **Configurable Buffer Margins:** 15m to 90m buffers for security gates, badge registration desks, and transit transfers.
-- **Honest Assessments:** Outputs practical advisories:
-  - *"Looks feasible with current estimate"*
-  - *"Tight schedule — consider leaving earlier"*
-  - *"Your planned departure may be too late"*
-
-### 🧠 4. Real Coding Profile Sync (GitHub & LeetCode) & Explainable AI Matching
-Provides a transparent, weighted match score (0–100) grounded in authentic student data:
-- **Live GitHub Verification:** Directly syncs public repository languages (e.g., Python, C++, TypeScript, Rust) and repository topics via the official GitHub REST API (`api.github.com`).
-- **Official LeetCode GraphQL Sync:** Queries the official `leetcode.com/graphql` endpoint for live solved counts (`Easy`, `Medium`, `Hard`) and mastered DSA tag domains (e.g., *Dynamic Programming, Graph, Binary Search, Trees, Arrays*).
-- **Zero Mock Fallbacks & Incomplete Profile Alerts:** Empty profiles are **never automatically pre-filled with fake data**. If details or skills are missing, EventRoute actively alerts the student with actionable completion banners, preserving authentic recommendations.
-- **Match Engine Breakdown:**
-  - Tech stack & skills overlap (30%)
-  - Category interests (30%)
-  - Participation mode: Offline, Hybrid, Online (15%)
-  - Budget preference (15%)
-  - Distance from student's base campus (10%)
-- **Plain-English Justifications:** Displays clear bulleted rationales explaining why each hackathon matches the active student persona.
-
-### 🛣️ 5. Road Navigation & Schedule Clash Detector
-- **Routing Engine:** Real road distances and driving geometry powered by OpenStreetMap's OSRM routing service with instant Haversine fallback.
-- **Schedule Clash Detector:** Identifies conflicting dates across saved competitions in the student's journey.
-- **One-Click Calendar Export:** Single-click RFC 5545 `.ics` calendar invitation download.
+> **Core User Journey:** `Discover` ➔ `Match` ➔ `Compare` ➔ `Plan Route` ➔ `Attend`
 
 ---
 
-## 3. Tech Stack
+## 🏗️ 2. System Architecture
 
-- **Framework:** Next.js 16.4 (App Router with Turbopack & Cache Components)
-- **Language:** TypeScript 5.0 (Strict mode enabled)
-- **UI & Styling:** Tailwind CSS 4.0, Lucide React icons, Canvas Confetti
-- **Mapping & GIS:** Leaflet 1.9, OpenStreetMap, OSRM road geometry
-- **Live Opportunity Stream:** Real-time authoritative Unstop Opportunity API with server-side caching (30-minute rolling TTL)
-- **State & Storage:** Reactive `localStorage` adapter with cross-tab custom events
+EventRoute runs a hybrid **Next.js 16 App Router** architecture with server-side API aggregation, deterministic client-side engines, `localStorage` reactive persistence, and an optional **Capacitor Android** wrapper.
+
+```mermaid
+flowchart TB
+    subgraph Client["🖥️ Client Layer (Web + Capacitor Android)"]
+        UI["Next.js 16 App Router Pages<br/>(/events, /explore, /planner, /feasibility, /my-journey)"]
+        Engines["Deterministic Engines<br/>• recommendationEngine.ts<br/>• feasibilityEngine.ts<br/>• clashDetector.ts"]
+        Store["Reactive localStorage Adapter<br/>(lib/storage.ts)"]
+        MapUI["Interactive Map<br/>(Leaflet 1.9 + OpenStreetMap)"]
+    end
+
+    subgraph Server["⚡ Next.js API Layer"]
+        LiveAPI["/api/live-events<br/>• Live Fetch + Active Filter<br/>• 90/10 Regional Split<br/>• Solo/Team Classification"]
+        SyncAPI["/api/sync-profile<br/>• GitHub REST Adapter<br/>• LeetCode GraphQL Adapter"]
+        Geo["Venue Geocoder<br/>(lib/venueGeocoder.ts)"]
+    end
+
+    subgraph External["🌐 External Data & GIS Services"]
+        Unstop["Unstop Opportunity API"]
+        GitHub["GitHub REST API<br/>(api.github.com)"]
+        LeetCode["LeetCode GraphQL<br/>(leetcode.com/graphql)"]
+        OSRM["OSRM Road Routing<br/>(+ Haversine Fallback)"]
+    end
+
+    UI <--> Engines
+    UI <--> Store
+    UI <--> MapUI
+    UI --> LiveAPI
+    UI --> SyncAPI
+    UI --> OSRM
+
+    LiveAPI --> Unstop
+    LiveAPI --> Geo
+    SyncAPI --> GitHub
+    SyncAPI --> LeetCode
+```
 
 ---
 
-## 4. Route Map & Pages
+## ⚙️ 3. Core Algorithms & Engines
 
-| Route | Page | Description |
-|---|---|---|
-| `/` | Landing Page | Hero showcase, interactive feasibility preview, feature walkthrough, and live statistics |
-| `/events` | Discovery Dashboard | 90/10 ratio feed, search bar, tech tags, mode filters, and AI match scores |
-| `/events/[id]` | Event Details | Dynamic details, eligibility, schedule countdown, feasibility widget, and direct registration button |
-| `/explore` | Interactive Map Radar | Full-screen interactive Leaflet map that dynamically auto-populates hackathons as you pan |
-| `/planner` | Commute Planner | OSRM road route geometry, transit duration, distance metrics, and Google Maps deep-links |
-| `/feasibility` | Feasibility Sandbox | Interactive "Can I Make It?" calculator with real-time departure and arrival sliders |
-| `/compare` | Comparison Matrix | Side-by-side comparison tray for up to 3 selected competitions |
-| `/my-journey` | Student Itinerary | Personal event tracker, schedule clash alerts, and RFC 5545 `.ics` export |
-| `/profile` | Student Persona | Active profile customization (home campus, skills, interests, max travel radius) |
+### A. Explainable Opportunity Match Engine (`lib/recommendationEngine.ts`)
+
+Every hackathon receives a transparent, normalized **0–100 Match Score** with human-readable bullet justifications (`reasons[]` and `skillMatches[]`):
+
+```mermaid
+pie showData
+    title Match Score Weighting (100 Points Total)
+    "Category Alignment (30 pts)" : 30
+    "Skills & GitHub/LeetCode Synergy (30 pts)" : 30
+    "Mode Match: Offline / Online / Hybrid (15 pts)" : 15
+    "Budget Preference (15 pts)" : 15
+    "Distance Feasibility (10 pts)" : 10
+```
+
+| Factor | Weight | How It Is Evaluated |
+| :--- | :---: | :--- |
+| **Category Alignment** | `30%` | Matches event category (`Hackathon`, `Designathon`, `Coding Duel`, etc.) against student preferences |
+| **Skills & Coding Profile Synergy** | `30%` | Cross-references required tech tags with verified **GitHub** repo languages/topics & **LeetCode** DSA tags |
+| **Participation Mode** | `15%` | Aligns `offline`, `hybrid`, or `online` format with student's preferred attendance mode |
+| **Budget Preference** | `15%` | Evaluates entry fee (`₹0` / free vs. paid) against student's `free_only` or flexible budget setting |
+| **Distance Feasibility** | `10%` | Scores Haversine / OSRM distance from the student's home campus against max travel radius |
 
 ---
 
-## 5. Getting Started
+### B. "Can I Make It?" Feasibility Engine (`lib/feasibilityEngine.ts`)
+
+A deterministic temporal evaluator that prevents late arrivals and gate disqualifications:
+
+$$\text{Target Arrival} = \text{Event Start Time} - \text{Safety Buffer}$$
+$$\text{Recommended Departure} = \text{Target Arrival} - \text{Estimated Travel Duration}$$
+$$\text{Remaining Buffer} = \text{Event Start Time} - (\text{Planned Departure} + \text{Estimated Travel Duration})$$
+
+```mermaid
+flowchart LR
+    Start["Input:<br/>Event Start + Travel Time<br/>+ Safety Buffer (15–90m)"] --> PastCheck{"Event Start < Now?"}
+    PastCheck -- Yes --> Past["🔴 event_started<br/>Event Already Underway / Past"]
+    PastCheck -- No --> Calc["Compute Remaining Buffer<br/>vs. Safety Buffer"]
+    Calc --> Neg{"Remaining < 0m?"}
+    Neg -- Yes --> Late["🔴 too_late<br/>Arrival Too Late"]
+    Neg -- No --> Risk{"Remaining < 10m?"}
+    Risk -- Yes --> Risky["🔴 risky<br/>Extremely Risky"]
+    Risk -- No --> TightCheck{"Remaining < Safety Buffer?"}
+    TightCheck -- Yes --> Tight["🟡 tight<br/>Tight Schedule"]
+    TightCheck -- No --> Feasible["🟢 feasible<br/>Looks Feasible"]
+```
+
+---
+
+### C. Live Opportunity & 90/10 Regional Pipeline (`app/api/live-events/route.ts`)
+
+```mermaid
+flowchart LR
+    Fetch["Fetch Live Opportunities<br/>(Unstop API)"] --> Filter["Active Event Guard<br/>(isEventActive — Drop Past Events)"]
+    Filter --> Classify["Classify Entry Type<br/>(Solo / Team / Solo or Team)"]
+    Classify --> Geocode["Resolve Campus GPS<br/>(40+ Indian Hubs + Nominatim)"]
+    Geocode --> Split["90/10 Smart Distribution<br/>• 90% Nearby Regional Events<br/>• 10% Top National Flagships"]
+    Split --> Cache["Client + Server TTL Cache<br/>(lib/liveEventsClient.ts)"]
+```
+
+---
+
+## ✨ 4. Key Features
+
+<details open>
+<summary><strong>🗺️ Interactive Geospatial Map Radar (<code>/explore</code>)</strong></summary>
+
+- **Map-First Layout:** Full interactive **Leaflet + OpenStreetMap** radar paired with a scrollable sidebar of live hackathon cards.
+- **Compact Top Filter Bar:** Filter instantly by **Mode** (`All Modes` · `Offline` · `Online` · `Hybrid`), **Entry Type** (`All` · `Solo` · `Team` · `Solo / Team`), and **Category** (`Hackathon` · `Designathon` · `Coding Duel`).
+- **Location-Rich Cards:** Each sidebar card displays venue name, city, mode badge, participation badge (`Solo Only`, `Team`, `Solo or Team`), and Haversine distance from your departure base.
+- **Pan-to-Discover:** Dragging the map triggers a `400ms` debounced `dragend` handler that resolves the nearest Indian tech hub and loads local hackathons without camera snap-back.
+
+</details>
+
+<details>
+<summary><strong>🧠 Authentic GitHub & LeetCode Profile Sync (<code>/profile</code>)</strong></summary>
+
+- **GitHub REST API (`api.github.com`):** Extracts real programming languages and repository topics from public repositories.
+- **LeetCode GraphQL (`leetcode.com/graphql`):** Pulls live solved problem counts (`Easy`, `Medium`, `Hard`) and mastered algorithmic domains.
+- **Zero Fake Data:** Empty profiles are never silently filled with mock skills — clear completion alerts guide students to sync or customize their stack.
+
+</details>
+
+<details>
+<summary><strong>🛣️ OSRM Road Routing, Clash Detection & Calendar Export</strong></summary>
+
+- **Real Road Geometry (`lib/routeService.ts`):** Queries OpenStreetMap's OSRM routing service for actual driving/transit geometry and travel time, with instant Haversine fallback.
+- **Schedule Clash Detector (`lib/clashDetector.ts`):** Scans your saved itinerary in `/my-journey` and flags overlapping competition schedules before you register.
+- **RFC 5545 `.ics` Export:** One-click calendar export for any saved event.
+
+</details>
+
+<details>
+<summary><strong>📱 Cross-Platform Android Support (Capacitor 8)</strong></summary>
+
+- Configured via `capacitor.config.ts` (`appId: com.eventroute.app`) with native Android project files under `android/`, bringing the live web app to mobile devices.
+
+</details>
+
+---
+
+## 🧭 5. Routes & API Endpoints
+
+### Application Pages
+
+| Route | View | Purpose |
+| :--- | :--- | :--- |
+| `/` | **Landing Page** | Hero showcase, interactive feasibility preview, and live stats |
+| `/events` | **Discovery Dashboard** | 90/10 regional feed, search, mode/category filters, and AI match scores |
+| `/events/[id]` | **Event Details** | Eligibility, team size range, countdown, feasibility widget, and registration link |
+| `/explore` | **Map Radar** | Interactive Leaflet map with top Mode/Entry/Category pills and location-rich side cards |
+| `/planner` | **Commute Planner** | OSRM route geometry, travel duration, distance metrics, and Google Maps deep-links |
+| `/feasibility` | **Feasibility Sandbox** | Interactive "Can I Make It?" calculator with departure & buffer controls |
+| `/compare` | **Comparison Matrix** | Side-by-side comparison for up to 3 hackathons |
+| `/my-journey` | **Student Itinerary** | Saved events tracker, schedule clash alerts, and `.ics` export |
+| `/profile` | **Student Persona** | Home campus, skills, interests, travel radius, and GitHub/LeetCode sync |
+
+### Backend API Routes
+
+| Endpoint | Method | Description |
+| :--- | :---: | :--- |
+| `/api/live-events` | `GET` | Streams active Unstop hackathons with `?city=`, `?scope=all`, or `?id=` filtering, 90/10 split, and geocoding |
+| `/api/sync-profile` | `POST` | Fetches verified developer skills & stats from GitHub REST and LeetCode GraphQL APIs |
+
+---
+
+## 📂 6. Project Structure
+
+```text
+Event Route/
+├── app/
+│   ├── api/
+│   │   ├── live-events/route.ts      # Live Unstop pipeline, 90/10 split & active filter
+│   │   └── sync-profile/route.ts     # GitHub REST + LeetCode GraphQL sync
+│   ├── compare/page.tsx              # Side-by-side hackathon comparison
+│   ├── events/
+│   │   ├── page.tsx                  # Discovery dashboard
+│   │   └── [id]/page.tsx             # Dynamic event detail page
+│   ├── explore/page.tsx              # Interactive Leaflet map + compact filter bar
+│   ├── feasibility/page.tsx          # "Can I Make It?" sandbox
+│   ├── my-journey/page.tsx           # Saved itinerary + clash alerts + .ics export
+│   ├── planner/page.tsx              # OSRM commute route planner
+│   └── profile/page.tsx              # Student persona & coding profile sync
+├── components/
+│   ├── Map/
+│   │   ├── LeafletMap.tsx            # Leaflet map with dragend pan-to-discover
+│   │   └── MapWrapper.tsx            # Client-only dynamic map wrapper
+│   ├── ComparisonDrawer.tsx          # Multi-event comparison tray
+│   ├── EventCard.tsx                 # Discovery card with match & mode badges
+│   ├── EventDetailsClient.tsx        # Event detail view & feasibility integration
+│   ├── FeasibilityWidget.tsx         # Embedded arrival & buffer evaluator
+│   └── MetroTransitCard.tsx          # Metro/transit advisory card
+├── lib/
+│   ├── clashDetector.ts              # Schedule overlap detection
+│   ├── dateUtils.ts                  # Active event filtering & relative countdowns
+│   ├── feasibilityEngine.ts          # Deterministic departure & buffer math
+│   ├── liveEventsClient.ts           # Client hook & 10-min localStorage cache
+│   ├── recommendationEngine.ts       # Weighted 0–100 explainable match engine
+│   ├── routeService.ts               # OSRM routing + Haversine fallback
+│   ├── storage.ts                    # Reactive localStorage adapter
+│   └── venueGeocoder.ts              # 40+ Indian campus coordinates + Nominatim
+├── data/                             # Seed fallback events & demo campus locations
+├── types/                            # Strict TypeScript domain interfaces
+├── tests/                            # Deterministic engine unit tests
+├── android/                          # Capacitor 8 Android wrapper project
+└── capacitor.config.ts               # Capacitor configuration
+```
+
+---
+
+## 🚀 7. Getting Started
 
 ### Prerequisites
-- Node.js `v18.0.0` or higher (`v20.x` or `v22.x` recommended)
-- npm `v9.0.0` or higher
+- **Node.js** `v18.0.0+` (`v20.x` or `v22.x` recommended)
+- **npm** `v9.0.0+`
 
-### Installation
+### Installation & Local Development
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/eventroute.git
-cd eventroute
+git clone https://github.com/dhanivarshney/event_route.git
+cd event_route
 
 # 2. Install dependencies
 npm install
 
-# 3. Configure environment variables (optional)
+# 3. (Optional) Configure environment variables
 cp .env.example .env.local
-```
 
-### Running the Development Server
-
-```bash
+# 4. Start the development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your web browser.
+Open **[http://localhost:3000](http://localhost:3000)** in your browser. No paid API keys are required — EventRoute works out of the box using live public APIs and `localStorage`.
 
-### Building for Production
+### Available Scripts
 
-```bash
-npm run build
-npm run start
-```
-
----
-
-## 6. Real-Time Data & Privacy Ethics
-
-- **Zero Dummy Data:** All hackathon records in the directory represent authentic collegiate events hosted by recognized institutions with direct, functional registration portals.
-- **Local-First Privacy:** Student profile attributes, saved itineraries, and travel preferences are stored locally in the browser's storage without unauthorized third-party tracking.
-- **Commute Disclaimers:** Travel durations and transit buffers are modeled estimations based on standard road conditions and average transit speeds. Students are always advised to account for local weather and metro advisories.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts Next.js 16.4 development server |
+| `npm run build` | Builds optimized production bundle with Turbopack & TypeScript checks |
+| `npm run start` | Runs the production Next.js server |
+| `npm run lint` | Runs ESLint across the codebase |
 
 ---
 
-## 7. License
+## 🛡️ Data Integrity & Privacy
 
-Distributed under the MIT License. See `LICENSE` for more information.
+- **Active Events Only:** Past or expired hackathons are filtered out across all pages and caches via `filterActiveEvents()`.
+- **Local-First Privacy:** Student persona, skills, saved events, and preferences stay in the browser's `localStorage` without unauthorized third-party tracking.
+- **Commute Advisory:** Transit durations are modeled estimates using OSRM road geometry and standard buffers — always verify live metro/traffic conditions before departure.
+
+---
+
+<div align="center">
+
+**Built for Indian Collegiate Builders** · Distributed under the **MIT License**
+
+</div>

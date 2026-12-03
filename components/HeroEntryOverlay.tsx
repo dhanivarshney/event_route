@@ -6,17 +6,14 @@ import {
   ArrowRight,
   Mail,
   Building2,
-  Users,
   Clock,
   MapPin,
   Route,
   ChevronRight,
   GraduationCap,
   User,
-  ShieldCheck,
   CheckCircle2,
   BookOpen,
-  Lock,
   KeyRound,
   Eye,
   EyeOff,
@@ -313,195 +310,141 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
   };
 
   // ============================================================
-  // PHASE 1: FULL SCREEN ANIMATED SPLASH PAGE (3 SECONDS)
+  // PHASE 1: CLEAN HERO SPLASH SCREEN (3 SECONDS)
   // ============================================================
   if (phase === 'splash') {
     return (
-      <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-950 z-[9999] flex flex-col justify-between p-6 sm:p-12 overflow-hidden select-none">
-        {/* Full-screen high-tech ambient backdrops */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(37,99,235,0.22)_0%,rgba(79,70,229,0.12)_35%,rgba(2,6,23,0.95)_75%)] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4.5rem_4.5rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_65%,transparent_100%)] opacity-25 pointer-events-none" />
+      <div className="fixed inset-0 w-screen h-screen min-h-screen bg-gradient-to-br from-white via-slate-50 to-teal-50/50 z-[9999] flex flex-col justify-between p-6 sm:p-10 overflow-hidden select-none">
+        {/* Soft ambient pastel mesh */}
+        <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-gradient-to-br from-indigo-100/70 via-sky-100/50 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-40 -left-40 w-[520px] h-[520px] bg-gradient-to-tr from-teal-100/60 via-emerald-50/50 to-transparent rounded-full blur-3xl pointer-events-none" />
 
-        {/* Ambient floating orbs */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-[140px] pointer-events-none anim-glow" />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-[140px] pointer-events-none anim-glow" style={{ animationDelay: '1.5s' }} />
-
-        {/* Top Header Bar */}
-        <header className="relative z-10 w-full max-w-7xl mx-auto flex items-center justify-between anim-fade-in">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
-              <Route className="w-5 h-5 stroke-[2.5]" />
+        {/* Minimal Top Bar */}
+        <header className="relative z-10 w-full max-w-6xl mx-auto flex items-center justify-between anim-fade-in">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-slate-900 via-indigo-900 to-teal-700 flex items-center justify-center text-white shadow-sm">
+              <Route className="w-4.5 h-4.5 stroke-[2.25]" />
             </div>
-            <div>
-              <span className="text-lg font-black tracking-tight text-white">
-                Event<span className="text-blue-400">Route</span>
-              </span>
-              <p className="text-[10px] uppercase font-bold tracking-widest text-blue-300/80 -mt-0.5">
-                Navigate the Opportunity
-              </p>
-            </div>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25 text-blue-300 text-xs font-semibold backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>Delhi-NCR Campus Network Live</span>
+            <span className="text-lg font-bold tracking-tight text-slate-900">
+              Event<span className="text-indigo-600">Route</span>
+            </span>
           </div>
 
           <button
             type="button"
             onClick={skipSplash}
-            className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 text-slate-400 hover:text-white transition-colors flex items-center gap-1 group"
+            className="text-xs font-semibold px-4 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 shadow-2xs transition-all flex items-center gap-1 group cursor-pointer"
           >
-            <span>Skip to Login</span>
+            <span>Skip</span>
             <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </header>
 
-        {/* Center Main Stage — Full Scale */}
-        <main className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center space-y-8 my-auto anim-scale-up">
-          {/* Emblem Icon with Radiant Ring */}
-          <div className="relative">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-2xl shadow-blue-600/50 ring-4 ring-blue-500/30">
-              <Route className="w-12 h-12 sm:w-14 sm:h-14 stroke-[2.5]" />
-            </div>
-            <div className="absolute -inset-3 rounded-3xl ring-2 ring-blue-400/30 animate-pulse pointer-events-none" />
+        {/* Center Hero Stage */}
+        <main className="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center justify-center text-center space-y-6 my-auto anim-scale-up">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-slate-900 via-indigo-800 to-teal-600 flex items-center justify-center text-white shadow-xl shadow-indigo-900/15">
+            <Route className="w-8 h-8 sm:w-10 sm:h-10 stroke-[2.2]" />
           </div>
 
-          {/* Huge Brand Typography */}
-          <div className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-bold shadow-inner">
-              <Sparkles className="w-4 h-4 text-blue-400 animate-spin" style={{ animationDuration: '4s' }} />
-              <span>AI-Powered Inter-College Event Discovery & Travel Planner</span>
-            </div>
-
-            <h1 className="text-6xl sm:text-8xl font-black tracking-tight text-white leading-none">
-              Event<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-violet-400">Route</span>
+          <div className="space-y-3">
+            <h1 className="text-5xl sm:text-7xl font-black tracking-tight text-slate-900 leading-none">
+              Event<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-slate-800 to-teal-600">Route</span>
             </h1>
-
-            <p className="text-xl sm:text-3xl text-slate-200 font-light tracking-wide max-w-2xl mx-auto">
-              “Discover the event.{' '}
-              <span className="text-blue-400 font-bold underline decoration-blue-500/50 underline-offset-8">
+            <p className="text-lg sm:text-2xl text-slate-600 font-normal max-w-xl mx-auto">
+              Discover live hackathons.{' '}
+              <span className="text-slate-900 font-semibold">
                 Know if you can make it.
-              </span>”
+              </span>
             </p>
           </div>
 
-          {/* 4 Feature Pillars Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-4xl pt-4">
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-left backdrop-blur-md hover:border-slate-700 transition-colors">
-              <Clock className="w-5 h-5 text-emerald-400 mb-2" />
-              <div className="text-sm font-bold text-white">Can I Make It?</div>
-              <p className="text-xs text-slate-400 mt-1">Target Arrival − Travel Duration − Safety Buffer</p>
-            </div>
-
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-left backdrop-blur-md hover:border-slate-700 transition-colors">
-              <Sparkles className="w-5 h-5 text-blue-400 mb-2" />
-              <div className="text-sm font-bold text-white">0–100 Match Score</div>
-              <p className="text-xs text-slate-400 mt-1">Skills, eligibility, tech stack & distance weighting</p>
-            </div>
-
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-left backdrop-blur-md hover:border-slate-700 transition-colors">
-              <MapPin className="w-5 h-5 text-indigo-400 mb-2" />
-              <div className="text-sm font-bold text-white">DMRC & Road Transit</div>
-              <p className="text-xs text-slate-400 mt-1">Multi-modal Blue, Magenta, Yellow line connections</p>
-            </div>
-
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-left backdrop-blur-md hover:border-slate-700 transition-colors">
-              <Users className="w-5 h-5 text-violet-400 mb-2" />
-              <div className="text-sm font-bold text-white">Squad Carpooling</div>
-              <p className="text-xs text-slate-400 mt-1">Coordinate batchmates & split cab expenses</p>
-            </div>
+          {/* Clean 3-pill summary */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-700">
+              <MapPin className="w-3.5 h-3.5 text-teal-600" />
+              Live Campus Radar
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-700">
+              <Clock className="w-3.5 h-3.5 text-indigo-600" />
+              Commute Feasibility
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-700">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              Smart Match
+            </span>
           </div>
         </main>
 
-        {/* Bottom Progress Bar & Countdown Footer */}
-        <footer className="relative z-10 w-full max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 anim-fade-in pt-4">
-          <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-ping" />
-            <span>Loading campus discovery database... Opening login in <strong>{secondsRemaining}s</strong></span>
-          </div>
-
-          <div className="w-full sm:w-72 h-2 rounded-full bg-slate-800/90 overflow-hidden border border-slate-700/60">
+        {/* Minimal Bottom Progress */}
+        <footer className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center gap-2 text-xs text-slate-500 anim-fade-in">
+          <div className="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 rounded-full"
+              className="h-full bg-gradient-to-r from-slate-800 via-indigo-600 to-teal-500 rounded-full"
               style={{
                 animation: 'splashBar 3s linear forwards'
               }}
             />
           </div>
-
-          <span className="hidden sm:inline font-medium text-slate-400">
-            Auto-opening login in {secondsRemaining}s...
-          </span>
+          <span>Opening sign in ({secondsRemaining}s)</span>
         </footer>
       </div>
     );
   }
 
   // ============================================================
-  // PHASE 2: AUTHENTIC STUDENT COLLEGE ID PORTAL (SIGN IN + REGISTER)
+  // PHASE 2: CLEAN STUDENT SIGN IN & REGISTER PORTAL
   // ============================================================
   return (
-    <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-950/95 backdrop-blur-2xl z-[9999] flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Background ambient lighting */}
-      <div className="absolute w-[600px] h-[600px] bg-blue-600/12 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute w-[500px] h-[500px] bg-indigo-600/12 rounded-full blur-[140px] pointer-events-none" />
+    <div className="fixed inset-0 w-screen h-screen min-h-screen bg-gradient-to-br from-slate-50 via-white to-teal-50/50 z-[9999] flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      {/* Subtle ambient light accents */}
+      <div className="absolute -top-32 right-0 w-[460px] h-[460px] bg-gradient-to-bl from-indigo-100/60 via-sky-50/40 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 left-0 w-[460px] h-[460px] bg-gradient-to-tr from-teal-100/50 via-emerald-50/40 to-transparent rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-xl mx-auto flex flex-col items-center space-y-5 anim-slide-up">
-        {/* Institutional Branding Header */}
+      <div className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center space-y-5 anim-slide-up my-auto">
+        {/* Clean Brand Header */}
         <div className="text-center space-y-1.5">
-          <div className="flex items-center justify-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-xl shadow-blue-500/30 ring-2 ring-blue-500/30">
-              <Route className="w-5 h-5 stroke-[2.5]" />
+          <div className="inline-flex items-center justify-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-slate-900 via-indigo-800 to-teal-600 flex items-center justify-center text-white shadow-md shadow-indigo-900/10">
+              <Route className="w-4.5 h-4.5 stroke-[2.25]" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Event<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Route</span>
+            <h2 className="text-2xl font-black tracking-tight text-slate-900">
+              Event<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-teal-600">Route</span>
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 font-medium">
-            Delhi-NCR University Gateway • Verified College Student Access
+          <p className="text-xs text-slate-500 font-medium">
+            {authMode === 'signin'
+              ? 'Sign in with your student ID to continue'
+              : 'Create your student profile in seconds'}
           </p>
         </div>
 
-        {/* Main Authentication Card */}
-        <div className="w-full bg-slate-900/90 border border-slate-700/80 rounded-3xl shadow-2xl p-6 sm:p-7 space-y-5 backdrop-blur-xl">
-          {/* Institutional Security Header Strip */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div className="flex items-center gap-2 text-white font-bold text-xs sm:text-sm">
-              <GraduationCap className="w-4 h-4 text-blue-400 shrink-0" />
-              <span>AKTU / NCR Campus Network Authentication</span>
-            </div>
-            <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0">
-              <ShieldCheck className="w-3 h-3" />
-              SSL 256-Bit
-            </span>
-          </div>
-
-          {/* Authentic Sign In vs Register Switcher */}
-          <div className="flex bg-slate-800/90 p-1 rounded-2xl border border-slate-700/70 gap-1">
+        {/* Clean White Card */}
+        <div className="w-full bg-white/95 border border-slate-200/80 rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.07)] p-6 sm:p-7 space-y-5 backdrop-blur-xl">
+          {/* Segmented Tab Switcher */}
+          <div className="flex bg-slate-100 p-1 rounded-2xl gap-1">
             <button
               type="button"
               onClick={() => setAuthMode('signin')}
-              className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 authMode === 'signin'
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/30'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               <LogIn className="w-3.5 h-3.5" />
-              <span>Sign In with Student ID</span>
+              <span>Sign In</span>
             </button>
             <button
               type="button"
               onClick={() => setAuthMode('register')}
-              className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+              className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 authMode === 'register'
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/30'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>Register New Student</span>
+              <span>Register</span>
             </button>
           </div>
 
@@ -509,19 +452,18 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
           {/* TAB 1: SIGN IN FORM */}
           {/* ========================================= */}
           {authMode === 'signin' && (
-            <form onSubmit={handleSignInSubmit} className="space-y-3.5 anim-fade-in">
-              {/* Registration Success Notification Banner */}
+            <form onSubmit={handleSignInSubmit} className="space-y-4 anim-fade-in">
               {authNotice && (
-                <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2 anim-slide-up">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2 anim-slide-up">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{authNotice}</span>
                 </div>
               )}
 
-              {/* College Domain Email */}
+              {/* College Email */}
               <div>
-                <label className="text-xs font-bold text-slate-300 uppercase tracking-wide block mb-1">
-                  Institutional College Email
+                <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+                  College Email
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -530,16 +472,16 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
                     required
                     value={signInEmail}
                     onChange={(e) => setSignInEmail(e.target.value)}
-                    placeholder="dhani.varshney@rkgit.edu.in"
-                    className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                    placeholder="you@college.edu.in"
+                    className="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition"
                   />
                 </div>
               </div>
 
-              {/* University Roll / Student ID */}
+              {/* Roll / Student ID */}
               <div>
-                <label className="text-xs font-bold text-slate-300 uppercase tracking-wide block mb-1">
-                  University Roll / Student ID No.
+                <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+                  Roll / Student ID
                 </label>
                 <div className="relative">
                   <BookOpen className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -548,19 +490,19 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
                     required
                     value={signInRollNo}
                     onChange={(e) => setSignInRollNo(e.target.value)}
-                    placeholder="2500331530113"
-                    className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                    placeholder="e.g. 2500331530113"
+                    className="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition"
                   />
                 </div>
               </div>
 
-              {/* Security Access PIN / Password */}
+              {/* PIN / Password */}
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wide">
-                    Student Security PIN / Password
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-semibold text-slate-700">
+                    PIN / Password
                   </label>
-                  <span className="text-[11px] text-slate-500">Default: 1234</span>
+                  <span className="text-[11px] text-slate-400">Default: 1234</span>
                 </div>
                 <div className="relative">
                   <KeyRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -569,63 +511,43 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
                     required
                     value={signInPin}
                     onChange={(e) => setSignInPin(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition font-mono tracking-widest"
+                    placeholder="••••"
+                    className="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition font-mono tracking-widest"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
-              {/* Verified Identity Summary Preview */}
-              <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-400/25 text-xs text-blue-200 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-blue-400 shrink-0" />
-                  <span className="font-semibold truncate">
-                    {signInEmail.toLowerCase().includes('dhani') || signInRollNo === '2500331530113'
-                      ? 'RKGIT Ghaziabad • 2nd Year AIML'
-                      : signInEmail.includes('@')
-                      ? `${signInEmail.split('@')[1]} • Campus Student`
-                      : 'Verified Institutional Student Base'}
-                  </span>
-                </div>
-                <span className="text-[10px] bg-blue-600/30 px-2 py-0.5 rounded text-blue-200 font-bold shrink-0">
-                  Campus Verified
-                </span>
-              </div>
-
               {/* Submit Button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-900 to-teal-800 hover:from-slate-800 hover:via-indigo-800 hover:to-teal-700 disabled:opacity-60 text-white text-sm font-semibold transition-all shadow-md shadow-slate-900/10 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Sign In to EventRoute Dashboard</span>
+                <span>Sign In</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              {/* Discreet auto-fill helper (taki click karein aur pata bhi na chale) */}
-              <div className="pt-1 flex items-center justify-between text-[11px] text-slate-400">
-                <span className="flex items-center gap-1 text-slate-400">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>
-                    {signInEmail.toLowerCase().includes('dhani') || signInRollNo === '2500331530113'
-                      ? 'Dhani Varshney • RKGIT AIML Base'
-                      : 'Student Campus Identity'}
-                  </span>
-                </span>
-
+              <div className="flex items-center justify-between text-xs text-slate-500 pt-0.5">
                 <button
                   type="button"
                   onClick={handleDiscreetAutoFill}
-                  className="text-slate-400 hover:text-blue-300 transition-colors underline decoration-slate-600"
+                  className="text-indigo-600 hover:text-indigo-700 font-medium transition-colors cursor-pointer"
                 >
-                  Quick-fill Student ID
+                  Quick-fill Demo ID
+                </button>
+                <button
+                  type="button"
+                  onClick={handleGuestBypass}
+                  className="text-slate-500 hover:text-slate-800 font-medium transition-colors cursor-pointer"
+                >
+                  Continue as Guest &rarr;
                 </button>
               </div>
             </form>
@@ -635,125 +557,121 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
           {/* TAB 2: REGISTER NEW STUDENT FORM */}
           {/* ========================================= */}
           {authMode === 'register' && (
-            <form onSubmit={handleRegisterSubmit} className="space-y-3 anim-fade-in">
+            <form onSubmit={handleRegisterSubmit} className="space-y-3.5 anim-fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {/* Full Name */}
                 <div>
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wide block mb-1">
-                    Student Full Name
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                    Full Name
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       required
                       value={regName}
                       onChange={(e) => setRegName(e.target.value)}
-                      placeholder="e.g. Dhani Varshney"
-                      className="w-full pl-10 pr-3 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                      placeholder="Your name"
+                      className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition"
                     />
                   </div>
                 </div>
 
-                {/* College / Institution */}
                 <div>
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wide block mb-1">
-                    College / University
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                    College
                   </label>
                   <div className="relative">
-                    <Building2 className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <Building2 className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       required
                       value={regCollege}
                       onChange={(e) => setRegCollege(e.target.value)}
-                      placeholder="e.g. Raj Kumar Goel Institute of Technology"
-                      className="w-full pl-10 pr-3 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                      placeholder="College name"
+                      className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition"
                     />
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {/* Institutional Email */}
                 <div>
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wide block mb-1">
-                    College Domain Email
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                    College Email
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="email"
                       required
                       value={regEmail}
                       onChange={(e) => setRegEmail(e.target.value)}
-                      placeholder="e.g. student@rkgit.edu.in"
-                      className="w-full pl-10 pr-3 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                      placeholder="you@college.edu.in"
+                      className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition"
                     />
                   </div>
                 </div>
 
-                {/* University Roll No */}
                 <div>
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wide block mb-1">
-                    University Roll / PRN No.
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                    Roll / PRN No.
                   </label>
                   <div className="relative">
-                    <BookOpen className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <BookOpen className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       required
                       value={regRollNo}
                       onChange={(e) => setRegRollNo(e.target.value)}
-                      placeholder="e.g. 2500331530113"
-                      className="w-full pl-10 pr-3 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                      placeholder="Roll number"
+                      className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Branch & Year */}
               <div>
-                <label className="text-xs font-bold text-slate-300 uppercase tracking-wide block mb-1">
-                  Branch Specialization & Year
+                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  Branch & Year
                 </label>
                 <div className="relative">
-                  <GraduationCap className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <GraduationCap className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     required
                     value={regBranch}
                     onChange={(e) => setRegBranch(e.target.value)}
                     placeholder="e.g. 2nd Year B.Tech (AIML)"
-                    className="w-full pl-10 pr-4 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                    className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition"
                   />
                 </div>
               </div>
 
-              {/* Select Technical Skills (What you know) */}
-              <div className="space-y-2">
+              {/* Tech Skills */}
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wide">
-                    Your Tech Skills (What you know)
+                  <label className="text-xs font-semibold text-slate-700">
+                    Skills (Optional)
                   </label>
-                  <span className="text-[10px] text-blue-300 font-semibold">
-                    {regSkills.length} Selected
-                  </span>
+                  {regSkills.length > 0 && (
+                    <span className="text-[11px] text-indigo-600 font-semibold">
+                      {regSkills.length} added
+                    </span>
+                  )}
                 </div>
 
-                {/* Selected Skills Chips */}
-                {regSkills.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5 p-2 bg-slate-800/90 rounded-xl border border-slate-700">
+                {regSkills.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 p-2 bg-slate-50 rounded-xl border border-slate-200">
                     {regSkills.map((sk) => (
                       <span
                         key={sk}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 text-white shadow-xs"
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-white"
                       >
                         <span>{sk}</span>
                         <button
                           type="button"
                           onClick={() => setRegSkills(regSkills.filter((s) => s !== sk))}
-                          className="hover:text-rose-200 transition-colors ml-0.5"
+                          className="hover:text-rose-300 transition-colors ml-0.5"
                           title="Remove skill"
                         >
                           ✕
@@ -761,13 +679,8 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
                       </span>
                     ))}
                   </div>
-                ) : (
-                  <p className="text-[11px] text-slate-400 italic">
-                    No skills selected. Type your skills manually or pick from the suggestions below:
-                  </p>
                 )}
 
-                {/* Manual Custom Skill Input */}
                 <div className="flex gap-1.5">
                   <input
                     type="text"
@@ -779,21 +692,20 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
                         handleAddManualRegSkill();
                       }
                     }}
-                    placeholder="Type skill & press Enter (e.g. Flutter, PyTorch, C++)..."
-                    className="flex-1 px-3 py-1.5 text-xs bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500 transition"
+                    placeholder="Add a skill (e.g. Python, React)..."
+                    className="flex-1 px-3 py-1.5 text-xs bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/15 focus:border-indigo-500 transition"
                   />
                   <button
                     type="button"
                     onClick={() => handleAddManualRegSkill()}
-                    className="px-3.5 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-colors shrink-0 shadow-xs"
+                    className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors shrink-0"
                   >
                     + Add
                   </button>
                 </div>
 
-                {/* Quick Suggestion Pills */}
-                <div className="flex flex-wrap gap-1 pt-1">
-                  {['Python', 'C++', 'Java', 'React', 'Next.js', 'AI/ML', 'PyTorch', 'FastAPI', 'DSA', 'Web3', 'Robotics'].map((sk) => {
+                <div className="flex flex-wrap gap-1 pt-0.5">
+                  {['Python', 'C++', 'React', 'Next.js', 'AI/ML', 'DSA', 'Flutter'].map((sk) => {
                     const isSelected = regSkills.includes(sk);
                     return (
                       <button
@@ -806,10 +718,10 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
                             setRegSkills([...regSkills, sk]);
                           }
                         }}
-                        className={`px-2 py-0.5 rounded-md text-[10px] font-semibold transition-all ${
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-medium transition-all ${
                           isSelected
-                            ? 'bg-blue-600 text-white ring-1 ring-blue-400'
-                            : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         }`}
                       >
                         {isSelected ? `✓ ${sk}` : `+ ${sk}`}
@@ -819,62 +731,43 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
                 </div>
               </div>
 
-              {/* Security PIN */}
               <div>
-                <label className="text-xs font-bold text-slate-300 uppercase tracking-wide block mb-1">
-                  Create Account PIN / Password
+                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  Create PIN
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <KeyRound className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="password"
                     required
                     value={regPin}
                     onChange={(e) => setRegPin(e.target.value)}
-                    placeholder="Create 4-digit PIN (e.g. 1234)"
-                    className="w-full pl-10 pr-4 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition font-mono tracking-widest"
+                    placeholder="4-digit PIN (e.g. 1234)"
+                    className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50/80 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition font-mono tracking-widest"
                   />
                 </div>
               </div>
 
-              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 disabled:opacity-60 text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 mt-2"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-900 to-teal-800 hover:from-slate-800 hover:via-indigo-800 hover:to-teal-700 disabled:opacity-60 text-white text-sm font-semibold transition-all shadow-md shadow-slate-900/10 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Register & Launch Dashboard</span>
+                <span>Create Account</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
+
+              <div className="text-center pt-0.5">
+                <button
+                  type="button"
+                  onClick={handleGuestBypass}
+                  className="text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+                >
+                  Continue as Guest &rarr;
+                </button>
+              </div>
             </form>
           )}
-
-          {/* Guest Bypass */}
-          <div className="pt-2 border-t border-slate-800 text-center">
-            <button
-              type="button"
-              onClick={handleGuestBypass}
-              className="text-xs font-medium text-slate-400 hover:text-white transition-colors underline decoration-slate-600"
-            >
-              Continue as Guest (Explore without signing in) &rarr;
-            </button>
-          </div>
-        </div>
-
-        {/* Feature badges */}
-        <div className="grid grid-cols-3 gap-3 w-full text-xs text-slate-400">
-          <div className="flex items-center justify-center gap-1.5 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
-            <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span className="truncate">Feasibility Engine</span>
-          </div>
-          <div className="flex items-center justify-center gap-1.5 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
-            <MapPin className="w-4 h-4 text-blue-400 shrink-0" />
-            <span className="truncate">Metro & Road</span>
-          </div>
-          <div className="flex items-center justify-center gap-1.5 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
-            <Users className="w-4 h-4 text-indigo-400 shrink-0" />
-            <span className="truncate">Squad Carpool</span>
-          </div>
         </div>
       </div>
     </div>
