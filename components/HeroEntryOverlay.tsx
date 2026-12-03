@@ -335,10 +335,19 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
   // ============================================================
   if (phase === 'splash') {
     return (
-      <div className="fixed inset-0 w-screen h-screen min-h-screen bg-gradient-to-br from-white via-slate-50 to-teal-50/50 z-[9999] flex flex-col justify-between p-6 sm:p-10 overflow-hidden select-none">
-        {/* Soft ambient pastel mesh */}
-        <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-gradient-to-br from-indigo-100/70 via-sky-100/50 to-transparent rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-40 -left-40 w-[520px] h-[520px] bg-gradient-to-tr from-teal-100/60 via-emerald-50/50 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="fixed inset-0 w-screen h-screen min-h-screen bg-gradient-to-br from-indigo-100 via-slate-100 to-teal-100 z-[9999] flex flex-col justify-between p-6 sm:p-10 overflow-hidden select-none">
+        {/* Translucent background photo + gradient shade overlay */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-multiply pointer-events-none"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80')"
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/15 via-white/40 to-teal-500/20 pointer-events-none" />
+        <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-gradient-to-br from-indigo-300/40 via-sky-200/30 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-40 -left-40 w-[520px] h-[520px] bg-gradient-to-tr from-teal-300/40 via-emerald-200/30 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         {/* Minimal Top Bar */}
         <header className="relative z-10 w-full max-w-6xl mx-auto flex items-center justify-between anim-fade-in">
@@ -354,16 +363,16 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
           <button
             type="button"
             onClick={skipSplash}
-            className="text-xs font-semibold px-4 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 shadow-2xs transition-all flex items-center gap-1 group cursor-pointer"
+            className="text-xs font-semibold px-4 py-2 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-white/80 text-slate-800 shadow-xs transition-all flex items-center gap-1 group cursor-pointer"
           >
             <span>Skip</span>
             <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </header>
 
-        {/* Center Hero Stage */}
-        <main className="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center justify-center text-center space-y-6 my-auto anim-scale-up">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-slate-900 via-indigo-800 to-teal-600 flex items-center justify-center text-white shadow-xl shadow-indigo-900/15">
+        {/* Center Hero Stage — Frosted Glass Container */}
+        <main className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center space-y-6 my-auto anim-scale-up bg-white/65 backdrop-blur-xl border border-white/80 rounded-3xl p-8 sm:p-12 shadow-[0_24px_60px_rgba(15,23,42,0.1)]">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-slate-900 via-indigo-800 to-teal-600 flex items-center justify-center text-white shadow-xl shadow-indigo-900/20">
             <Route className="w-8 h-8 sm:w-10 sm:h-10 stroke-[2.2]" />
           </div>
 
@@ -371,7 +380,7 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
             <h1 className="text-5xl sm:text-7xl font-black tracking-tight text-slate-900 leading-none">
               Event<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-slate-800 to-teal-600">Route</span>
             </h1>
-            <p className="text-lg sm:text-2xl text-slate-600 font-normal max-w-xl mx-auto">
+            <p className="text-lg sm:text-2xl text-slate-700 font-normal max-w-xl mx-auto">
               Discover live hackathons.{' '}
               <span className="text-slate-900 font-semibold">
                 Know if you can make it.
@@ -380,16 +389,16 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
           </div>
 
           {/* Clean 3-pill summary */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-700">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-slate-200/80 shadow-2xs text-xs font-medium text-slate-700">
               <MapPin className="w-3.5 h-3.5 text-teal-600" />
               Live Campus Radar
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-700">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-slate-200/80 shadow-2xs text-xs font-medium text-slate-700">
               <Clock className="w-3.5 h-3.5 text-indigo-600" />
               Commute Feasibility
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-700">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-slate-200/80 shadow-2xs text-xs font-medium text-slate-700">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               Smart Match
             </span>
@@ -397,8 +406,8 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
         </main>
 
         {/* Minimal Bottom Progress */}
-        <footer className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center gap-2 text-xs text-slate-500 anim-fade-in">
-          <div className="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
+        <footer className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center gap-2 text-xs text-slate-600 font-medium anim-fade-in">
+          <div className="w-full h-1.5 rounded-full bg-white/70 overflow-hidden border border-white/80">
             <div
               className="h-full bg-gradient-to-r from-slate-800 via-indigo-600 to-teal-500 rounded-full"
               style={{
@@ -416,10 +425,19 @@ export default function HeroEntryOverlay({ onEnter }: HeroEntryOverlayProps) {
   // PHASE 2: CLEAN STUDENT SIGN IN & REGISTER PORTAL
   // ============================================================
   return (
-    <div className="fixed inset-0 w-screen h-screen min-h-screen bg-gradient-to-br from-slate-50 via-white to-teal-50/50 z-[9999] flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Subtle ambient light accents */}
-      <div className="absolute -top-32 right-0 w-[460px] h-[460px] bg-gradient-to-bl from-indigo-100/60 via-sky-50/40 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 left-0 w-[460px] h-[460px] bg-gradient-to-tr from-teal-100/50 via-emerald-50/40 to-transparent rounded-full blur-3xl pointer-events-none" />
+    <div className="fixed inset-0 w-screen h-screen min-h-screen bg-gradient-to-br from-indigo-100 via-slate-100 to-teal-100 z-[9999] flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      {/* Translucent background photo + gradient shade overlay */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center opacity-15 mix-blend-multiply pointer-events-none"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80')"
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-white/45 to-teal-500/15 pointer-events-none" />
+      <div className="absolute -top-32 right-0 w-[460px] h-[460px] bg-gradient-to-bl from-indigo-300/35 via-sky-200/25 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 left-0 w-[460px] h-[460px] bg-gradient-to-tr from-teal-300/35 via-emerald-200/25 to-transparent rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center space-y-5 anim-slide-up my-auto">
         {/* Clean Brand Header */}
