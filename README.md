@@ -14,7 +14,7 @@
 [![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
 [![Capacitor](https://img.shields.io/badge/Android-Capacitor_8-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
 
-[Overview](#-1-the-problem--our-solution) · [Architecture](#-2-system-architecture) · [Algorithms & Scoring](#-3-core-algorithms--engines) · [Features](#-4-key-features) · [Routes & APIs](#-5-routes--api-endpoints) · [Project Structure](#-6-project-structure) · [Quick Start](#-7-getting-started)
+[Overview](#-1-the-problem--our-solution) · [Screenshots](#-2-product-showcase) · [Architecture](#-3-system-architecture) · [Algorithms & Scoring](#-4-core-algorithms--engines) · [Features](#-5-key-features) · [Routes & APIs](#-6-routes--api-endpoints) · [Project Structure](#-7-project-structure) · [Quick Start](#-8-getting-started)
 
 </div>
 
@@ -36,7 +36,34 @@ College students across India miss out on career-defining hackathons, coding due
 
 ---
 
-## 🏗️ 2. System Architecture
+## 📸 2. Product Showcase
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>Student Sign In &amp; Guest Portal</strong><br/>
+      <sub>Clean light UI with Student ID auth &amp; Guest mode</sub>
+      <br/><br/>
+      <img src="public/screenshots/login.png" alt="EventRoute Login Page" width="100%"/>
+    </td>
+    <td align="center" width="33%">
+      <strong>Discovery Dashboard (<code>/events</code>)</strong><br/>
+      <sub>90/10 live feed, match scores &amp; profile alerts</sub>
+      <br/><br/>
+      <img src="public/screenshots/dashboard.png" alt="EventRoute Dashboard" width="100%"/>
+    </td>
+    <td align="center" width="33%">
+      <strong>Geospatial Map Explorer (<code>/explore</code>)</strong><br/>
+      <sub>Mode/Entry/Category pills &amp; location-rich cards</sub>
+      <br/><br/>
+      <img src="public/screenshots/explore.png" alt="EventRoute Map Explorer" width="100%"/>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ 3. System Architecture
 
 EventRoute runs a hybrid **Next.js 16 App Router** architecture with server-side API aggregation, deterministic client-side engines, `localStorage` reactive persistence, and an optional **Capacitor Android** wrapper.
 
@@ -77,7 +104,7 @@ flowchart TB
 
 ---
 
-## ⚙️ 3. Core Algorithms & Engines
+## ⚙️ 4. Core Algorithms & Engines
 
 ### A. Explainable Opportunity Match Engine (`lib/recommendationEngine.ts`)
 
@@ -140,7 +167,7 @@ flowchart LR
 
 ---
 
-## ✨ 4. Key Features
+## ✨ 5. Key Features
 
 <details open>
 <summary><strong>🗺️ Interactive Geospatial Map Radar (<code>/explore</code>)</strong></summary>
@@ -179,7 +206,7 @@ flowchart LR
 
 ---
 
-## 🧭 5. Routes & API Endpoints
+## 🧭 6. Routes & API Endpoints
 
 ### Application Pages
 
@@ -204,7 +231,7 @@ flowchart LR
 
 ---
 
-## 📂 6. Project Structure
+## 📂 7. Project Structure
 
 ```text
 Event Route/
@@ -248,7 +275,7 @@ Event Route/
 
 ---
 
-## 🚀 7. Getting Started
+## 🚀 8. Getting Started
 
 ### Prerequisites
 - **Node.js** `v18.0.0+` (`v20.x` or `v22.x` recommended)
